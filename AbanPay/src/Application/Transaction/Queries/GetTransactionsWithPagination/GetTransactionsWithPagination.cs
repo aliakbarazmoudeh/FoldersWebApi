@@ -20,6 +20,7 @@ public class GetTransactionsWithPaginationQueryHandler(IApplicationDbContext con
         CancellationToken cancellationToken)
     {
         return await _context.PanelTransactions
+            .Include(x=>x.Product)
             .OrderByDescending(x => x.CreatedAt)
             .PaginatedListAsync(request.PageNumber, request.PageSize);
     }
