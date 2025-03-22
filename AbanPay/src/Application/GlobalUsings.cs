@@ -1,6 +1,9 @@
-﻿global using Ardalis.GuardClauses;
-global using AutoMapper;
+﻿global using AutoMapper;
 global using AutoMapper.QueryableExtensions;
 global using Microsoft.EntityFrameworkCore;
 global using FluentValidation;
 global using MediatR;
+global using AbanPay.Application.Common.Interfaces;
+global using AbanPay.Application.Common.Models;
+global using AbanPay.Domain.Entities;
+global using AbanPay.Application.Common.Mappings;

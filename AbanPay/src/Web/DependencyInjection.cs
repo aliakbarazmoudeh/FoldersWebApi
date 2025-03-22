@@ -1,8 +1,6 @@
 ﻿using System.Text.Json.Serialization;
 using Azure.Identity;
 
-// using NSwag;
-// using NSwag.Generation.Processors.Security;
 
 namespace AbanPay.Web;
 
@@ -29,7 +27,7 @@ public static class DependencyInjection
         services.AddControllers().AddJsonOptions(options =>
         {
             options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
-        });;
+        });
         
         services.AddEndpointsApiExplorer();
         

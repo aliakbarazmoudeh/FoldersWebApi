@@ -1,8 +1,5 @@
-using Microsoft.AspNetCore.Mvc;
-using AbanPay.Application.Common.Models;
 using AbanPay.Application.Reservation.Queries.GetReservationById;
 using AbanPay.Application.Reservation.Queries.GetReservationsWithPagination;
-using AbanPay.Domain.Entities;
 
 namespace AbanPay.Web.Controllers;
 
@@ -14,21 +11,20 @@ public class ReservationController(IMediator mediator) : ControllerBase
 
     [HttpGet]
     public async Task<PaginatedList<PanelReservation>> GetReservationsWithPagination(
-        [FromQuery] GetReservationsWithPaginationQuery request)
+        [FromQuery] GetReservationsWithPaginationQuery request, CancellationToken cancellationToken)
     {
-        return await _mediator.Send(request);
+        return await _mediator.Send(request, cancellationToken);
     }
 
     [HttpGet("{ReservationId}")]
-    public async Task<IActionResult> GetReservationById([FromRoute] GetReservationByIdQuery query)
+    public async Task<IActionResult> GetReservationById([FromRoute] GetReservationByIdQuery query,
+        CancellationToken cancellationToken)
     {
-        PanelReservation? reservation = await _mediator.Send(query);
+        Result<PanelReservation?> result = await _mediator.Send(query, cancellationToken);
 
-        if (reservation is null)
-        {
-            return NotFound(new { msg = "there is no reservation with this id" });
-        }
+        if (result.Succeeded is false)
+            return ResultMapper.ToActionResult(result, this);
 
-        return Ok(reservation);
+        return Ok(result.Value);
     }
 }

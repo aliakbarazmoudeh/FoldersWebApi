@@ -1,6 +1,6 @@
 ﻿namespace AbanPay.Domain.Entities;
 
-public partial class PanelProduct
+public class PanelProduct
 {
     public int Id { get; set; }
 
@@ -24,9 +24,10 @@ public partial class PanelProduct
 
     public short Type { get; set; }
 
-    public virtual ICollection<PanelOrder> PanelOrders { get; set; } = new List<PanelOrder>();
+    [System.Text.Json.Serialization.JsonIgnore]
+    public ICollection<PanelOrder>? PanelOrders { get; set; } = new List<PanelOrder>();
 
-    public virtual ICollection<PanelTransaction> PanelTransactions { get; set; } = new List<PanelTransaction>();
+    public ICollection<PanelTransaction>? PanelTransactions { get; set; } = new List<PanelTransaction>();
 
-    public virtual ICollection<PanelWallet> PanelWallets { get; set; } = new List<PanelWallet>();
+    public ICollection<PanelWallet>? PanelWallets { get; set; } = new List<PanelWallet>();
 }

@@ -1,6 +1,6 @@
 ﻿namespace AbanPay.Domain.Entities;
 
-public partial class PanelOrder
+public class PanelOrder
 {
     public int Id { get; set; }
 
@@ -16,7 +16,7 @@ public partial class PanelOrder
 
     public bool ConvertToUsd { get; set; }
 
-    public string Item { get; set; } = null!;
+    public string? Item { get; set; }
 
     public bool Type { get; set; }
 
@@ -36,7 +36,7 @@ public partial class PanelOrder
 
     public int ProductId { get; set; }
 
-    public virtual PanelAccount Account { get; set; } = null!;
+    public PanelAccount? Account { get; set; }
 
-    public virtual PanelProduct Product { get; set; } = null!;
+    public PanelProduct? Product { get; set; }
 }

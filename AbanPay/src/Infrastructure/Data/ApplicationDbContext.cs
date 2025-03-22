@@ -77,10 +77,7 @@ public partial class ApplicationDbContext : DbContext, IApplicationDbContext
 
     public virtual DbSet<TempLogin> TempLogins { get; set; }
 
-    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder) { }
-    // => optionsBuilder.UseMySql("Server=localhost;Port=3306;Database=ipaypro;User=developer;Password=ELY@Ssalar1381;",
-        //     ServerVersion.AutoDetect(
-        //         "Server=localhost;Port=3306;Database=ipaypro;User=developer;Password=ELY@Ssalar1381;"));
+    // protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

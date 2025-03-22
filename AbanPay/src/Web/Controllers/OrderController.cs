@@ -1,8 +1,5 @@
-using Microsoft.AspNetCore.Mvc;
-using AbanPay.Application.Common.Models;
 using AbanPay.Application.Order.Queries.GetOrderById;
 using AbanPay.Application.Order.Queries.GetOrdersByAccountIdWithPagination;
-using AbanPay.Domain.Entities;
 
 namespace AbanPay.Web.Controllers;
 
@@ -13,29 +10,23 @@ public class OrderController(IMediator mediator) : ControllerBase
     private readonly IMediator _mediator = mediator;
 
     [HttpGet]
-    public async Task<IActionResult> GetOrdersWithPagination([FromQuery]GetOrdersByAccountIdWithPaginationQuery query)
+    public async Task<IActionResult> GetOrdersWithPagination([FromQuery]GetOrdersByAccountIdWithPaginationQuery queryHandler,CancellationToken cancellationToken)
     {
-        // if (query.AccountId is null) 
-        //     return BadRequest(new { msg = "Account id is required" });
-        
-        PaginatedList<PanelOrder>? accountOrders = await _mediator.Send(query);
 
-        if (accountOrders is null)
-            return NotFound(new { msg = "there is no order with this account Id" });
+        PaginatedList<GetOrdersByAccountIdWithPaginationDto> res =  await _mediator.Send(queryHandler, cancellationToken);
         
-        return Ok(accountOrders);
+        return Ok(res);
     }
 
     [HttpGet("{OrderId}")]
-    public async Task<IActionResult> GetOrderWithId([FromRoute] GetOrderByIdQuery query)
+    public async Task<IActionResult> GetOrderWithId([FromRoute] GetOrderByIdQuery query,CancellationToken cancellationToken)
     {
-        PanelOrder? order = await _mediator.Send(query);
-        if (order is not null)
-        {
-            return Ok(order);
-        }
+        Result<PanelOrder> result = await _mediator.Send(query, cancellationToken);
+        
+        if (result.Succeeded is not true)
+            return ResultMapper.ToActionResult(result,this);
 
-        return NotFound(new { msg = "there is no order with this id" });
+        return Ok(result.Value);
     }
 
 }

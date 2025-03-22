@@ -1,6 +1,9 @@
-﻿namespace AbanPay.Domain.Entities;
+﻿using System.Text.Json.Serialization;
+using Newtonsoft.Json;
 
-public partial class PanelAccount
+namespace AbanPay.Domain.Entities;
+
+public class PanelAccount
 {
     public int Id { get; set; }
 
@@ -13,20 +16,21 @@ public partial class PanelAccount
     public DateTime CreatedAt { get; set; }
 
     public DateTime UpdatedAt { get; set; }
+    
+    public virtual ICollection<PanelOrder>? PanelOrders { get; set; }
 
-    public virtual ICollection<PanelOrder> PanelOrders { get; set; } = new List<PanelOrder>();
+    public ICollection<PanelPayment>? PanelPayments { get; set; }
 
-    public virtual ICollection<PanelPayment> PanelPayments { get; set; } = new List<PanelPayment>();
+    public PanelProfile? PanelProfile { get; set; }
 
-    public virtual PanelProfile? PanelProfile { get; set; }
+    public ICollection<PanelReservation>? PanelReservations { get; set; }
 
-    public virtual ICollection<PanelReservation> PanelReservations { get; set; } = new List<PanelReservation>();
+    public ICollection<PanelSurvey>? PanelSurveys { get; set; }
 
-    public virtual ICollection<PanelSurvey> PanelSurveys { get; set; } = new List<PanelSurvey>();
+    [System.Text.Json.Serialization.JsonIgnore]
+    public PanelTelegramuser? PanelTelegramuser { get; set; }
 
-    public virtual PanelTelegramuser? PanelTelegramuser { get; set; }
+    public ICollection<PanelTransaction>? PanelTransactions { get; set; }
 
-    public virtual ICollection<PanelTransaction> PanelTransactions { get; set; } = new List<PanelTransaction>();
-
-    public virtual ICollection<PanelWallet> PanelWallets { get; set; } = new List<PanelWallet>();
+    public ICollection<PanelWallet>? PanelWallets { get; set; }
 }

@@ -19,7 +19,8 @@ public class GetProductWithPaginationQueryHandler(IApplicationDbContext context)
     public async Task<PaginatedList<PanelProduct>> Handle(GetProductsWithPaginationQuery request,
         CancellationToken cancellationToken)
     {
-        return await _context.PanelProducts.OrderByDescending(p => p.CreatedAt)
+        return await _context.PanelProducts
+            .OrderByDescending(p => p.CreatedAt)
             .PaginatedListAsync(request.PageNumber, request.PageSize);
     }
 }

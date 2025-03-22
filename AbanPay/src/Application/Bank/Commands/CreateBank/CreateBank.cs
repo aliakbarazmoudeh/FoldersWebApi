@@ -31,10 +31,10 @@ public class CreateBankCommandHandler(IApplicationDbContext context, IValidator<
 
     public async Task<Result> Handle(CreateBankCommand request, CancellationToken cancellationToken)
     {
-        var isValidBankAccount = await _validator.ValidateAsync(request, cancellationToken);
-
-        if (!isValidBankAccount.IsValid)
-            return Result.Failure(["bank information are not valid"],ResultErrorType.BadRequest);
+        // var isValidBankAccount = await _validator.ValidateAsync(request, cancellationToken);
+        //
+        // if (!isValidBankAccount.IsValid)
+        //     return Result.Failure(["bank information are not valid"],ResultErrorType.BadRequest);
 
         PanelBank newBank = new PanelBank
         {

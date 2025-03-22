@@ -1,5 +1,3 @@
-using Microsoft.AspNetCore.Mvc;
-using AbanPay.Application.Common.Models;
 using AbanPay.Application.Login.Queries;
 using AbanPay.Web.Utilities;
 
@@ -11,7 +9,6 @@ public class LoginController(IMediator mediator) : ControllerBase
 {
     private readonly IMediator _mediator = mediator;
 
-
     [HttpPost("temp")]
     public async Task<IActionResult> Temp(TempQuery query)
     {
@@ -22,6 +19,5 @@ public class LoginController(IMediator mediator) : ControllerBase
                 
         return Ok(new {msg = "login success"});
     }
-    
 
 }

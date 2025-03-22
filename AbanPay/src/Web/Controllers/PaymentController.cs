@@ -1,8 +1,5 @@
-using Microsoft.AspNetCore.Mvc;
-using AbanPay.Application.Common.Models;
 using AbanPay.Application.Payment.Queries.GetPaymentById;
 using AbanPay.Application.Payment.Queries.GetPaymentsWithPagination;
-using AbanPay.Domain.Entities;
 
 namespace AbanPay.Web.Controllers;
 
@@ -13,19 +10,21 @@ public class PaymentController(IMediator mediator) : ControllerBase
     private readonly IMediator _mediator = mediator;
 
     [HttpGet("{PaymentId}")]
-    public async Task<IActionResult> GetPaymentById([FromRoute] GetPaymentByIdQuery query)
+    public async Task<IActionResult> GetPaymentById([FromRoute] GetPaymentByIdQuery query,
+        CancellationToken cancellationToken)
     {
-        PanelPayment? payment = await _mediator.Send(query);
+        Result<PanelPayment?> result = await _mediator.Send(query, cancellationToken);
 
-        if (payment is null)
-            return NotFound(new { msg = "No payment found with this ID" });
+        if (result.Succeeded is not true)
+            return ResultMapper.ToActionResult(result, this);
 
-        return Ok(payment);
+        return Ok(result.Value);
     }
 
     [HttpGet]
-    public async Task<IActionResult> GetPaymentsWithPagination([FromQuery] GetPaymentsWithPaginationQuery query)
+    public async Task<IActionResult> GetPaymentsWithPagination([FromQuery] GetPaymentsWithPaginationQuery query,
+        CancellationToken cancellationToken)
     {
-        return Ok(await _mediator.Send(query));
+        return Ok(await _mediator.Send(query, cancellationToken));
     }
 }

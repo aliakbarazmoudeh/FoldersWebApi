@@ -1,8 +1,5 @@
-using Microsoft.AspNetCore.Mvc;
 using AbanPay.Application.Account.Queries.GetAccountById;
 using AbanPay.Application.Account.Queries.GetAccountsWithPagination;
-using AbanPay.Application.Bank.Queries.GetBanksWithPagination;
-using AbanPay.Domain.Entities;
 
 namespace AbanPay.Web.Controllers;
 
@@ -13,19 +10,21 @@ public class AccountController(IMediator mediator) : ControllerBase
     private readonly IMediator _mediator = mediator;
 
     [HttpGet("{AccountId}")]
-    public async Task<IActionResult> GetAccountById([FromRoute] GetAccountByIdQuery query)
+    public async Task<IActionResult> GetAccountById([FromRoute] GetAccountByIdQuery query,
+        CancellationToken cancellationToken)
     {
-        PanelAccount? account = await _mediator.Send(query);
+        Result<PanelAccount> result = await _mediator.Send(query, cancellationToken);
 
-        if (account is null)
-            return NotFound(new { msg = "No account founded by this ID" });
+        if (result.Succeeded is not true)
+            return ResultMapper.ToActionResult(result, this);
 
-        return Ok(account);
+        return Ok(result.Value);
     }
 
     [HttpGet]
-    public async Task<IActionResult> GetAccountsWithPagination([FromQuery] GetAccountsWithPaginationQuery query)
+    public async Task<IActionResult> GetAccountsWithPagination([FromQuery] GetAccountsWithPaginationQuery query,
+        CancellationToken cancellationToken)
     {
-        return Ok(await _mediator.Send(query));
+        return Ok(await _mediator.Send(query, cancellationToken));
     }
 }

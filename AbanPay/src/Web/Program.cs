@@ -42,12 +42,13 @@ app.UseStaticFiles();
 app.Run();
 
 // TODO - Orders, Payment, Transaction, Reservation include account(full name)
-// TODO - Add validation for string types in create and update operations for Bank and Product
-// TODO - Add Class Mapper
+// TODO - Check for new architect that separate query and query handlers that include Result Pattern
+// TODO - Add cancellation token in controllers
+// TODO - Add DTO's to the project to avoid cycle references
 
 namespace AbanPay.Web
 {
-    public partial class Program
+    public partial class Program    
     {
     }
 }

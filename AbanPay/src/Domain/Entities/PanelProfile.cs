@@ -1,6 +1,6 @@
 ﻿namespace AbanPay.Domain.Entities;
 
-public partial class PanelProfile
+public class PanelProfile
 {
     public int Id { get; set; }
 
@@ -24,5 +24,5 @@ public partial class PanelProfile
 
     public int AccountId { get; set; }
 
-    public virtual PanelAccount Account { get; set; } = null!;
+    public PanelAccount? Account { get; set; } = null!;
 }

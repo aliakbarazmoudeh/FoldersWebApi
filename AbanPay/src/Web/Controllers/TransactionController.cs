@@ -1,8 +1,5 @@
-using Microsoft.AspNetCore.Mvc;
-using AbanPay.Application.Common.Models;
 using AbanPay.Application.Transaction.Queries.GetTransactionById;
 using AbanPay.Application.Transaction.Queries.GetTransactionsWithPagination;
-using AbanPay.Domain.Entities;
 
 namespace AbanPay.Web.Controllers;
 
@@ -14,20 +11,21 @@ public class TransactionController(IMediator mediator) : ControllerBase
 
     [HttpGet]
     public async Task<PaginatedList<PanelTransaction>> GetTransactionsWithPagination(
-        [FromQuery] GetTransactionsWithPaginationQuery query)
+        [FromQuery] GetTransactionsWithPaginationQuery query, CancellationToken cancellationToken)
     {
-        return await _mediator.Send(query);
+        return await _mediator.Send(query, cancellationToken);
     }
 
 
     [HttpGet("{TransactionId}")]
-    public async Task<IActionResult> GetTransactionById([FromRoute] GetTransactionByIdQuery query)
+    public async Task<IActionResult> GetTransactionById([FromRoute] GetTransactionByIdQuery query,
+        CancellationToken cancellationToken)
     {
-        PanelTransaction? transaction = await _mediator.Send(query);
+        Result<PanelTransaction?> result = await _mediator.Send(query, cancellationToken);
 
-        if (transaction is null)
-            return NotFound(new { msg = "there is no transaction with this id" });
+        if (result.Succeeded is not true)
+            return ResultMapper.ToActionResult(result, this);
 
-        return Ok(transaction);
+        return Ok(result.Value);
     }
 }

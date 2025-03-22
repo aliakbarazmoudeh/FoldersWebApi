@@ -1,15 +1,4 @@
-using AbanPay.Application.Common.Interfaces;
-using AbanPay.Application.Common.Mappings;
-using AbanPay.Application.Common.Models;
-using AbanPay.Domain.Entities;
-
 namespace AbanPay.Application.Account.Queries.GetAccountsWithPagination;
-
-public class GetAccountsWithPaginationQuery : IRequest<PaginatedList<PanelAccount>>
-{
-    public required int PageNumber { get; init; } = 1;
-    public required int PageSize { get; init; } = 10;
-}
 
 public class GetAccountsWithPaginationQueryHandler(IApplicationDbContext context)
     : IRequestHandler<GetAccountsWithPaginationQuery, PaginatedList<PanelAccount>>
