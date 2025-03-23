@@ -8,10 +8,19 @@ public class GetAccountsWithPaginationQueryHandler(IApplicationDbContext context
     public async Task<PaginatedList<PanelAccount>> Handle(GetAccountsWithPaginationQuery request,
         CancellationToken cancellationToken)
     {
-        return await _context.PanelAccounts
+        int totalAccountNumber = await _context.PanelAccounts.CountAsync(cancellationToken);
+
+        List<PanelAccount> accounts = await _context.PanelAccounts
+            .Skip((request.PageNumber - 1) * request.PageSize)
+            .Take(request.PageSize)
             .OrderByDescending(x => x.CreatedAt)
             .Include(x => x.PanelTelegramuser)
             .Include(x => x.PanelProfile)
-            .PaginatedListAsync(request.PageNumber, request.PageSize);
+            .ToListAsync(cancellationToken);
+
+        PaginatedList<PanelAccount> paginatedAccountList =
+            new PaginatedList<PanelAccount>(accounts, totalAccountNumber, request.PageNumber, request.PageSize);
+
+        return paginatedAccountList;
     }
 }

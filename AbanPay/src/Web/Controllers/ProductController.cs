@@ -12,17 +12,15 @@ public class ProductController(IMediator mediator) : ControllerBase
     private readonly IMediator _mediator = mediator;
 
     [HttpGet("{ProductId}")]
-    public async Task<IActionResult> GetProductById([FromRoute] GetProductByIdQuery query)
+    public async Task<IActionResult> GetProductById([FromRoute] GetProductByIdQuery query,
+        CancellationToken cancellationToken)
     {
-        if (query.ProductId is null)
-            return BadRequest(new { errors = (string[]) ["product id is required"] });
-        
-        PanelProduct? product = await _mediator.Send(query);
-        
-        if (product is null)
-            return NotFound(new { msg = "no Product found with this id" });
-        
-        return Ok(product);
+        Result<PanelProduct> result = await _mediator.Send(query, cancellationToken);
+
+        if (result.Succeeded is not true)
+            return ResultMapper.ToActionResult(result, this);
+
+        return Ok(result.Value);
     }
 
     [HttpGet]
@@ -35,21 +33,22 @@ public class ProductController(IMediator mediator) : ControllerBase
     public async Task<IActionResult> CreateProduct([FromBody] CreateProductCommand command)
     {
         Result result = await _mediator.Send(command);
-        
+
         if (result.Succeeded is false)
-            return ResultMapper.ToActionResult(result,this);
+            return ResultMapper.ToActionResult(result, this);
 
         return Ok(new { msg = "Product created successfully" });
     }
 
     [HttpPut]
-    public async Task<IActionResult> UpdateProductById([FromBody] UpdateProductByIdCommand command)
+    public async Task<IActionResult> UpdateProductById([FromBody] UpdateProductByIdCommand command,
+        CancellationToken cancellationToken)
     {
-        Result result = await _mediator.Send(command);
-        
+        Result result = await _mediator.Send(command, cancellationToken);
+
         if (result.Succeeded is false)
-            return ResultMapper.ToActionResult(result,this);
-        
+            return ResultMapper.ToActionResult(result, this);
+
         return Ok(new { msg = "Product updated successfully" });
     }
 }

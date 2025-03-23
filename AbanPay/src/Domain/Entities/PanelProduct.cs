@@ -24,7 +24,6 @@ public class PanelProduct
 
     public short Type { get; set; }
 
-    [System.Text.Json.Serialization.JsonIgnore]
     public ICollection<PanelOrder>? PanelOrders { get; set; } = new List<PanelOrder>();
 
     public ICollection<PanelTransaction>? PanelTransactions { get; set; } = new List<PanelTransaction>();

@@ -4,7 +4,6 @@ using AbanPay.Application.Bank.Queries.GetBankById;
 using AbanPay.Application.Bank.Queries.GetBanksWithPagination;
 
 
-
 namespace AbanPay.Web.Controllers;
 
 [ApiController]
@@ -15,17 +14,15 @@ public class BanksController(IMediator mediator)
     private readonly IMediator _mediator = mediator;
 
     [HttpGet("{BankId}")]
-    public async Task<IActionResult> GetBankById([FromRoute] GetBankByIdQuery query)
+    public async Task<IActionResult> GetBankById([FromRoute] GetBankByIdQuery query,
+        CancellationToken cancellationToken)
     {
-        if (query.BankId is null)
-            return BadRequest(new { errors = (string[]) ["bank id is required"] });
+        Result<PanelBank> result = await _mediator.Send(query, cancellationToken);
 
-        PanelBank? bank = await _mediator.Send(query);
+        if (result.Succeeded is not true)
+            return ResultMapper.ToActionResult(result, this);
 
-        if (bank is null)
-            return NotFound(new { msg = "no bank found with this Id" });
-
-        return Ok(bank);
+        return Ok(result.Value);
     }
 
     [HttpGet]
@@ -35,20 +32,22 @@ public class BanksController(IMediator mediator)
     }
 
     [HttpPost]
-    public async Task<IActionResult> CreateBank([FromBody] CreateBankCommand command)
+    public async Task<IActionResult> CreateBank([FromBody] CreateBankCommand command,
+        CancellationToken cancellationToken)
     {
-        Result result = await _mediator.Send(command);
+        Result result = await _mediator.Send(command, cancellationToken);
 
         if (result.Succeeded is not true)
             return ResultMapper.ToActionResult(result, this);
 
-        return Ok(new {msg = "success"});
+        return Ok(new { msg = "bank created successfully" });
     }
 
     [HttpPut]
-    public async Task<IActionResult> UpdateBank([FromBody] UpdateBankCommand command)
+    public async Task<IActionResult> UpdateBank([FromBody] UpdateBankCommand command,
+        CancellationToken cancellationToken)
     {
-        Result result = await _mediator.Send(command);
+        Result result = await _mediator.Send(command, cancellationToken);
 
         if (result.Succeeded is false)
             return ResultMapper.ToActionResult(result, this);

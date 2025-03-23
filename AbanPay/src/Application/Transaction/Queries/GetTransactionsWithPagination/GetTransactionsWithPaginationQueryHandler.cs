@@ -1,16 +1,30 @@
+using AbanPay.Application.Order.Queries.GetOrdersByAccountIdWithPagination;
+
 namespace AbanPay.Application.Transaction.Queries.GetTransactionsWithPagination;
 
-public class GetTransactionsWithPaginationQueryHandler(IApplicationDbContext context)
-    : IRequestHandler<GetTransactionsWithPaginationQuery, PaginatedList<PanelTransaction>>
+public class GetTransactionsWithPaginationQueryHandler(IApplicationDbContext context, IMapper mapper)
+    : IRequestHandler<GetTransactionsWithPaginationQuery, PaginatedList<GetTransactionsWithPaginationDto>>
 {
     private readonly IApplicationDbContext _context = context;
+    private readonly IMapper _mapper = mapper;
 
-    public async Task<PaginatedList<PanelTransaction>> Handle(GetTransactionsWithPaginationQuery request,
+    public async Task<PaginatedList<GetTransactionsWithPaginationDto>> Handle(GetTransactionsWithPaginationQuery request,
         CancellationToken cancellationToken)
     {
-        return await _context.PanelTransactions
-            .Include(x=>x.Product)
+        int transactionTotalNumber = await _context.PanelTransactions.CountAsync(cancellationToken);
+
+        List<PanelTransaction> transactions = await _context.PanelTransactions
+            .Skip((request.PageNumber - 1) * request.PageSize)
+            .Take(request.PageSize)
+            .Include(x => x.Product)
             .OrderByDescending(x => x.CreatedAt)
-            .PaginatedListAsync(request.PageNumber, request.PageSize);
+            .ToListAsync(cancellationToken);
+
+        List<GetTransactionsWithPaginationDto> mappedTransactions =
+            _mapper.Map<List<GetTransactionsWithPaginationDto>>(transactions);
+
+
+        return new PaginatedList<GetTransactionsWithPaginationDto>(mappedTransactions, transactionTotalNumber,
+            request.PageNumber, request.PageSize);
     }
 }

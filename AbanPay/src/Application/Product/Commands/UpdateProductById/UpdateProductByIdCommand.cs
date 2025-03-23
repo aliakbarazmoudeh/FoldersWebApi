@@ -1,7 +1,9 @@
 namespace AbanPay.Application.Product.Commands.UpdateProductById;
 
-public class UpdateProductByIdDto
+public record UpdateProductByIdCommand : IRequest<Result>
 {
+    public required int ProductId { get; init; }
+    
     public string? Iso { get; init; }
 
     public string? Name { get; init; }
