@@ -4,17 +4,17 @@ using AbanPay.Web;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-builder.Services.AddKeyVaultIfConfigured(builder.Configuration);
 
-// Add other layers services and dependencies
+// Add services to the container.
 builder.Services.AddApplicationServices();
 builder.Services.AddInfrastructureServices(builder.Configuration, builder.Environment);
 builder.Services.AddWebServices();
 
 var app = builder.Build();
 
-app.UseCors("AllowAll");
+app.UseCors("AllowLocalhost");
+
+app.UseRateLimiter();
 
 app.UseRouting();
 
@@ -34,12 +34,12 @@ if (app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
-// app.UseHttpsRedirection();
+app.UseHttpsRedirection();
 
 app.UseStaticFiles();
 
 app.Run();
 
-// TODO - Add Validator For Queries and Commands
-
+// TODO - Add Validator For Product Service Commands.
+// TODO - Add Logging System To Services.
 

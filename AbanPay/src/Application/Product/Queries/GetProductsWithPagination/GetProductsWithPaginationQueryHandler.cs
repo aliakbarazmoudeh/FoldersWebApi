@@ -1,6 +1,6 @@
-namespace AbanPay.Application.Product.Queries.GetProductWithPagination;
+namespace AbanPay.Application.Product.Queries.GetProductsWithPagination;
 
-public class GetProductWithPaginationQueryHandler(IApplicationDbContext context)
+public class GetProductsWithPaginationQueryHandler(IApplicationDbContext context)
     : IRequestHandler<GetProductsWithPaginationQuery, PaginatedList<PanelProduct>>
 {
     private readonly IApplicationDbContext _context = context;

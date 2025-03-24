@@ -1,4 +1,4 @@
-namespace AbanPay.Application.Product.Queries.GetProductWithPagination;
+namespace AbanPay.Application.Product.Queries.GetProductsWithPagination;
 
 public record GetProductsWithPaginationQuery : IRequest<PaginatedList<PanelProduct>>
 {

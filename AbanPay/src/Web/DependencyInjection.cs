@@ -1,5 +1,6 @@
 ﻿using System.Text.Json.Serialization;
-using Azure.Identity;
+// using Azure.Identity;
+using Microsoft.AspNetCore.RateLimiting;
 
 
 namespace AbanPay.Web;
@@ -12,11 +13,22 @@ public static class DependencyInjection
         
         services.AddCors(options =>
         {
-            options.AddPolicy("AllowAll", builder =>
+            options.AddPolicy("AllowLocalhost", builder =>
             {
-                builder.AllowAnyOrigin()
+                builder.WithOrigins("http://localhost")
                     .AllowAnyMethod()
                     .AllowAnyHeader();
+            });
+        });
+        
+        services.AddRateLimiter(options =>
+        {
+            options.AddFixedWindowLimiter(policyName: "fixed", rateLimiterOptions =>
+            {
+                rateLimiterOptions.PermitLimit = 30;
+                rateLimiterOptions.Window = TimeSpan.FromMinutes(1); 
+                rateLimiterOptions.AutoReplenishment = true;
+                rateLimiterOptions.QueueLimit = 0;
             });
         });
 
@@ -32,20 +44,6 @@ public static class DependencyInjection
         services.AddEndpointsApiExplorer();
         
         services.AddOpenApiDocument();
-
-        return services;
-    }
-
-    public static IServiceCollection AddKeyVaultIfConfigured(this IServiceCollection services,
-        ConfigurationManager configuration)
-    {
-        var keyVaultUri = configuration["AZURE_KEY_VAULT_ENDPOINT"];
-        if (!string.IsNullOrWhiteSpace(keyVaultUri))
-        {
-            configuration.AddAzureKeyVault(
-                new Uri(keyVaultUri),
-                new DefaultAzureCredential());
-        }
 
         return services;
     }

@@ -1,7 +1,7 @@
 using AbanPay.Application.Product.Commands.CreateProduct;
 using AbanPay.Application.Product.Commands.UpdateProductById;
 using AbanPay.Application.Product.Queries.GetProductById;
-using AbanPay.Application.Product.Queries.GetProductWithPagination;
+using AbanPay.Application.Product.Queries.GetProductsWithPagination;
 
 namespace AbanPay.Web.Controllers;
 

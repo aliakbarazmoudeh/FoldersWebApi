@@ -4,11 +4,14 @@ public class GetReservationsWithPaginationValidator :AbstractValidator<GetReserv
 {
     public GetReservationsWithPaginationValidator()
     {
-        RuleFor(x => x.PageNumber)
-            .GreaterThanOrEqualTo(1).WithMessage("PageNumber at least greater than or equal to 1.");
+        
+        RuleFor(q=>q.PageNumber)
+            .GreaterThan(0).WithMessage("PageNumber should be greater than 0");
+        
+        RuleFor(q => q.PageSize)
+            .GreaterThan(0).WithMessage("PageSize should be greater than 0")
+            .LessThanOrEqualTo(15).WithMessage("PageSize should be less than or equal to 15");
 
-        RuleFor(x => x.PageSize)
-            .GreaterThanOrEqualTo(1).WithMessage("PageSize at least greater than or equal to 1.");
         
     }
 }
