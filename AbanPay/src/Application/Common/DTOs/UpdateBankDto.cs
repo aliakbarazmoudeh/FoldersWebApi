@@ -1,4 +1,4 @@
-namespace AbanPay.Application.Bank.Commands.UpdateBank;
+namespace AbanPay.Application.Common.DTOs;
 
 public class UpdateBankDto
 {

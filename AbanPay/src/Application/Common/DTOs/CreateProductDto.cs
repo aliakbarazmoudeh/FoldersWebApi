@@ -1,4 +1,4 @@
-namespace AbanPay.Application.Product.Commands.CreateProduct;
+namespace AbanPay.Application.Common.DTOs;
 
 public class CreateProductDto
 {

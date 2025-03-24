@@ -5,7 +5,7 @@ namespace AbanPay.Application.Common.Mappings.Product;
 
 public class UpdateProductByIdCommandProfile : Profile
 {
-    UpdateProductByIdCommandProfile()
+    public UpdateProductByIdCommandProfile()
     {
         CreateMap<CreateProductCommand, PanelProduct>()
             .ForMember(dest => dest.UpdatedAt, opt => opt.MapFrom(src => DateTime.Now))

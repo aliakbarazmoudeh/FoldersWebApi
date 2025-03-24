@@ -1,3 +1,4 @@
+using AbanPay.Application.Common.DTOs;
 using AbanPay.Application.Order.Queries.GetOrdersByAccountIdWithPagination;
 
 namespace AbanPay.Application.Transaction.Queries.GetTransactionsWithPagination;

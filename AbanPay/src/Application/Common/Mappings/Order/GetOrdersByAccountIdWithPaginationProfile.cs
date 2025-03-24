@@ -1,3 +1,4 @@
+using AbanPay.Application.Common.DTOs;
 using AbanPay.Application.Order.Queries.GetOrdersByAccountIdWithPagination;
 
 
@@ -12,7 +13,7 @@ public class GetOrdersByAccountIdWithPaginationProfile : Profile
         CreateMap<PanelAccount, AccountDto>();
         CreateMap<PanelProduct, ProductDto>();
 
-        CreateMap<PanelOrder, GetOrdersByAccountIdWithPaginationDto>()
+        CreateMap<PanelOrder, GetOrdersIncludeProductDto>()
             .ForMember(dest => dest.FullName,
                 opt => opt.MapFrom(src =>
                     src.Account!.PanelProfile != null

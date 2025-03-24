@@ -31,7 +31,6 @@ app.UseSwaggerUi();
 if (app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
-    
     app.UseHsts();
 }
 
@@ -41,7 +40,6 @@ app.UseStaticFiles();
 
 app.Run();
 
-// TODO - Orders, Payment, Transaction, Reservation include account(full name)
 // TODO - Add Validator For Queries and Commands
 
 

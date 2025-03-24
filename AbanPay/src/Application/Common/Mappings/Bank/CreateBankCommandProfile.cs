@@ -4,8 +4,7 @@ namespace AbanPay.Application.Common.Mappings.Bank;
 
 public class CreateBankCommandProfile : Profile
 {
-
-    CreateBankCommandProfile()
+    public CreateBankCommandProfile()
     {
         CreateMap<CreateBankCommand, PanelBank>();
     }

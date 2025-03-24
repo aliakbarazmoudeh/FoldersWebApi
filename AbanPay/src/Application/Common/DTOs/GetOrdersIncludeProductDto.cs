@@ -1,6 +1,6 @@
-namespace AbanPay.Application.Order.Queries.GetOrdersByAccountIdWithPagination;
+namespace AbanPay.Application.Common.DTOs;
 
-public class GetOrdersByAccountIdWithPaginationDto
+public class GetOrdersIncludeProductDto
 {
     public int Id { get; set; }
     public string? FullName { get; set; }

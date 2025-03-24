@@ -1,8 +1,9 @@
-namespace AbanPay.Application.Order.Queries.GetOrdersByAccountIdWithPagination;
+namespace AbanPay.Application.Common.DTOs;
 
 public class GetTransactionsWithPaginationDto
 {
     public int Id { get; set; }
+    public string? FullName { get; set; }
 
     public decimal Amount { get; set; }
 
@@ -26,6 +27,5 @@ public class GetTransactionsWithPaginationDto
 
     public int? RelatedTransactionId { get; set; }
 
-    public ProductDto? Product { get; set; } = null!;
-
+    public ProductDto? Product { get; set; }
 }

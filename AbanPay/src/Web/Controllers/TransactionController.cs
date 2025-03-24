@@ -1,4 +1,6 @@
+using AbanPay.Application.Common.DTOs;
 using AbanPay.Application.Order.Queries.GetOrdersByAccountIdWithPagination;
+using AbanPay.Application.Transaction.Queries.GetTransactionByAccountId;
 using AbanPay.Application.Transaction.Queries.GetTransactionById;
 using AbanPay.Application.Transaction.Queries.GetTransactionsWithPagination;
 
@@ -31,4 +33,12 @@ public class TransactionController(IMediator mediator) : ControllerBase
 
         return Ok(result.Value);
     }
+
+    [HttpGet("by-account")]
+    public async Task<IActionResult> GetTransactionsByAccountId(GetTransactionByAccountIdQuery query,
+        CancellationToken cancellationToken)
+    {
+        return Ok(await _mediator.Send(query, cancellationToken));
+    }
+
 }

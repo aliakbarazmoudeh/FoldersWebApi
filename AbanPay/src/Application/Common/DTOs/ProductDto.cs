@@ -1,4 +1,4 @@
-namespace AbanPay.Application.Order.Queries.GetOrdersByAccountIdWithPagination;
+namespace AbanPay.Application.Common.DTOs;
 
 public class ProductDto
 {

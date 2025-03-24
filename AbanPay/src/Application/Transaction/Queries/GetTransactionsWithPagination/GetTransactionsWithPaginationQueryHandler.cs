@@ -1,3 +1,4 @@
+using AbanPay.Application.Common.DTOs;
 using AbanPay.Application.Order.Queries.GetOrdersByAccountIdWithPagination;
 
 namespace AbanPay.Application.Transaction.Queries.GetTransactionsWithPagination;
@@ -16,8 +17,10 @@ public class GetTransactionsWithPaginationQueryHandler(IApplicationDbContext con
         List<PanelTransaction> transactions = await _context.PanelTransactions
             .Skip((request.PageNumber - 1) * request.PageSize)
             .Take(request.PageSize)
+            .Include(x => x.Account!.PanelProfile)
             .Include(x => x.Product)
-            .OrderByDescending(x => x.CreatedAt)
+            .Include(x => x.Account!.PanelTelegramuser)
+            .OrderByDescending(p => p.CreatedAt)
             .ToListAsync(cancellationToken);
 
         List<GetTransactionsWithPaginationDto> mappedTransactions =
