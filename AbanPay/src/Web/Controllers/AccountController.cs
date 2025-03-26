@@ -7,13 +7,13 @@ namespace AbanPay.Web.Controllers;
 [Route("api/accounts")]
 public class AccountController(IMediator mediator) : ControllerBase
 {
-    private readonly IMediator _mediator = mediator;
+    private readonly IMediator _mediator = mediator ?? throw new ArgumentNullException(nameof(mediator));
 
     [HttpGet("{AccountId}")]
     public async Task<IActionResult> GetAccountById([FromRoute] GetAccountByIdQuery query,
         CancellationToken cancellationToken)
     {
-        Result<PanelAccount> result = await _mediator.Send(query, cancellationToken);
+        Result<AccountDto> result = await _mediator.Send(query, cancellationToken);
 
         if (result.Succeeded is not true)
             return ResultMapper.ToActionResult(result, this);

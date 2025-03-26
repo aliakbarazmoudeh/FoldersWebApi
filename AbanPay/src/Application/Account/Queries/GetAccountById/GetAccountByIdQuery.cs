@@ -1,6 +1,6 @@
 namespace AbanPay.Application.Account.Queries.GetAccountById;
 
-public class GetAccountByIdQuery : IRequest<Result<PanelAccount>>
+public record GetAccountByIdQuery(int AccountId) : IRequest<Result<AccountDto>>
 {
-    public required int AccountId { get; init; }
+    public required int AccountId { get; init; } = AccountId;
 }
