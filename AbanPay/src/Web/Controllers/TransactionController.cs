@@ -1,8 +1,7 @@
 using AbanPay.Application.Common.DTOs;
-using AbanPay.Application.Order.Queries.GetOrdersByAccountIdWithPagination;
 using AbanPay.Application.Transaction.Queries.GetTransactionByAccountId;
 using AbanPay.Application.Transaction.Queries.GetTransactionById;
-using AbanPay.Application.Transaction.Queries.GetTransactionsWithPagination;
+using AbanPay.Application.Transaction.Queries.GetTransactions;
 
 namespace AbanPay.Web.Controllers;
 
@@ -14,9 +13,9 @@ public class TransactionController(IMediator mediator) : ControllerBase
 
     [HttpGet]
     public async Task<IActionResult> GetTransactionsWithPagination(
-        [FromQuery] GetTransactionsWithPaginationQuery query, CancellationToken cancellationToken)
+        [FromQuery] GetTransactionsQuery query, CancellationToken cancellationToken)
     {
-        PaginatedList<GetTransactionsWithPaginationDto> result = await _mediator.Send(query, cancellationToken);
+        PaginatedList<GetTransactionsDto> result = await _mediator.Send(query, cancellationToken);
 
         return Ok(result);
     }

@@ -1,7 +1,7 @@
 using AbanPay.Application.Common.DTOs;
 using AbanPay.Application.Order.Queries.GetOrderById;
-using AbanPay.Application.Order.Queries.GetOrdersByAccountIdWithPagination;
-using AbanPay.Application.Order.Queries.GetOrdersWithPagination;
+using AbanPay.Application.Order.Queries.GetOrders;
+using AbanPay.Application.Order.Queries.GetOrdersByAccountId;
 
 namespace AbanPay.Web.Controllers;
 
@@ -13,7 +13,7 @@ public class OrderController(IMediator mediator) : ControllerBase
 
     [HttpGet]
     public async Task<IActionResult> GetOrdersWithPagination(
-        [FromQuery] GetOrdersWithPaginationQuery queryHandler, CancellationToken cancellationToken)
+        [FromQuery] GetOrdersQuery queryHandler, CancellationToken cancellationToken)
     {
         PaginatedList<GetOrdersIncludeProductDto>
             res = await _mediator.Send(queryHandler, cancellationToken);
@@ -23,7 +23,7 @@ public class OrderController(IMediator mediator) : ControllerBase
 
     [HttpGet("by-account")]
     public async Task<IActionResult> GetOrdersByAccountId(
-        [FromQuery] GetOrdersByAccountIdWithPaginationQuery queryHandler, CancellationToken cancellationToken)
+        [FromQuery] GetOrdersByAccountIdQuery queryHandler, CancellationToken cancellationToken)
     {
         Result<PaginatedList<PanelOrder>> result = await _mediator.Send(queryHandler, cancellationToken); 
         

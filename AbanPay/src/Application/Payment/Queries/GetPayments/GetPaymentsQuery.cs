@@ -1,0 +1,8 @@
+namespace AbanPay.Application.Payment.Queries.GetPayments;
+
+public class GetPaymentsQuery : IRequest<PaginatedList<PaymentDto>>
+{
+    public required int PageNumber { get; init; } = 1;
+
+    public required int PageSize { get; init; } = 15;
+}

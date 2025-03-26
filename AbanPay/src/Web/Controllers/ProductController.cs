@@ -1,7 +1,7 @@
 using AbanPay.Application.Product.Commands.CreateProduct;
 using AbanPay.Application.Product.Commands.UpdateProductById;
 using AbanPay.Application.Product.Queries.GetProductById;
-using AbanPay.Application.Product.Queries.GetProductsWithPagination;
+using AbanPay.Application.Product.Queries.GetProducts;
 
 namespace AbanPay.Web.Controllers;
 
@@ -24,7 +24,7 @@ public class ProductController(IMediator mediator) : ControllerBase
     }
 
     [HttpGet]
-    public async Task<IActionResult> GetProductsWithPagination([FromQuery] GetProductsWithPaginationQuery query)
+    public async Task<IActionResult> GetProductsWithPagination([FromQuery] GetProductsQuery query)
     {
         return Ok(await _mediator.Send(query));
     }

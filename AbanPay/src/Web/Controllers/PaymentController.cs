@@ -1,6 +1,6 @@
 using AbanPay.Application.Payment.Queries.GetPaymentById;
+using AbanPay.Application.Payment.Queries.GetPayments;
 using AbanPay.Application.Payment.Queries.GetPaymentsByAccountId;
-using AbanPay.Application.Payment.Queries.GetPaymentsWithPagination;
 
 namespace AbanPay.Web.Controllers;
 
@@ -30,7 +30,7 @@ public class PaymentController(IMediator mediator) : ControllerBase
     }
 
     [HttpGet]
-    public async Task<IActionResult> GetPaymentsWithPagination([FromQuery] GetPaymentsWithPaginationQuery query,
+    public async Task<IActionResult> GetPaymentsWithPagination([FromQuery] GetPaymentsQuery query,
         CancellationToken cancellationToken)
     {
         return Ok(await _mediator.Send(query, cancellationToken));

@@ -1,7 +1,7 @@
 using AbanPay.Application.Bank.Commands.CreateBank;
 using AbanPay.Application.Bank.Commands.UpdateBank;
 using AbanPay.Application.Bank.Queries.GetBankById;
-using AbanPay.Application.Bank.Queries.GetBanksWithPagination;
+using AbanPay.Application.Bank.Queries.GetBanks;
 
 
 namespace AbanPay.Web.Controllers;
@@ -26,7 +26,7 @@ public class BanksController(IMediator mediator)
     }
 
     [HttpGet]
-    public async Task<IActionResult> GetBanksWithPagination([FromQuery] GetBanksWithPaginationQuery query)
+    public async Task<IActionResult> GetBanksWithPagination([FromQuery] GetBanksQuery query)
     {
         return Ok(await _mediator.Send(query));
     }

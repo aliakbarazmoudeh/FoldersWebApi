@@ -1,6 +1,6 @@
 using AbanPay.Application.Reservation.Queries.GetReservationById;
+using AbanPay.Application.Reservation.Queries.GetReservations;
 using AbanPay.Application.Reservation.Queries.GetReservationsByAccountId;
-using AbanPay.Application.Reservation.Queries.GetReservationsWithPagination;
 
 namespace AbanPay.Web.Controllers;
 
@@ -12,7 +12,7 @@ public class ReservationController(IMediator mediator) : ControllerBase
 
     [HttpGet]
     public async Task<IActionResult> GetReservationsWithPagination(
-        [FromQuery] GetReservationsWithPaginationQuery request, CancellationToken cancellationToken)
+        [FromQuery] GetReservationsQuery request, CancellationToken cancellationToken)
     {
         return Ok(await _mediator.Send(request, cancellationToken));
     }
