@@ -4,7 +4,6 @@ using AbanPay.Web;
 
 var builder = WebApplication.CreateBuilder(args);
 
-
 // Add services to the container.
 builder.Services.AddApplicationServices();
 builder.Services.AddInfrastructureServices(builder.Configuration, builder.Environment);
@@ -41,5 +40,3 @@ app.UseStaticFiles();
 app.Run();
 
 // TODO - Add Validator For Product Service Commands.
-// TODO - Add Logging System To Services.
-

@@ -1,10 +1,9 @@
-﻿using AbanPay.Application.Common.Interfaces;
-using MediatR.Pipeline;
+﻿using MediatR.Pipeline;
 using Microsoft.Extensions.Logging;
 
 namespace AbanPay.Application.Common.Behaviours;
 
-public class LoggingBehaviour<TRequest> : IRequestPreProcessor<TRequest> where TRequest : notnull
+public class LoggingBehaviour<TRequest, TResponse> : IPipelineBehavior<TRequest, TResponse> where TRequest : notnull
 {
     private readonly ILogger _logger;
 
@@ -13,13 +12,20 @@ public class LoggingBehaviour<TRequest> : IRequestPreProcessor<TRequest> where T
         _logger = logger;
     }
 
-    public Task Process(TRequest request, CancellationToken cancellationToken)
+
+    public async Task<TResponse> Handle(TRequest request, RequestHandlerDelegate<TResponse> next,
+        CancellationToken cancellationToken)
     {
         var requestName = typeof(TRequest).Name;
 
         _logger.LogInformation("AbanPay Request: {Name} {@Request}",
             requestName, request);
-        
-        return Task.CompletedTask;
+
+        var response = await next();
+
+        _logger.LogInformation("AbanPay Response For Request {Name} {@Request}: {@Response}", requestName, request,
+            response);
+
+        return response;
     }
 }
