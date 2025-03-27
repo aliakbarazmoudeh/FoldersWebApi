@@ -1,6 +1,6 @@
-namespace AbanPay.Application.Common.DTOs;
+namespace AbanPay.Application.Common.DTOs.Bank;
 
-public class UpdateBankDto
+public class UpdateBankCommandDto
 {
     public string? BankName { get; init; }
 

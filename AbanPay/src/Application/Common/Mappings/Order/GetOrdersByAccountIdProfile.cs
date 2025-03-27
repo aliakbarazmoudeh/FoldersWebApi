@@ -1,15 +1,20 @@
+using AbanPay.Application.Common.DTOs.Account;
+using AbanPay.Application.Common.DTOs.Base;
+using AbanPay.Application.Common.DTOs.Order;
+using AbanPay.Application.Common.DTOs.Product;
+
 namespace AbanPay.Application.Common.Mappings.Order;
 
 public class GetOrdersByAccountIdProfile : Profile
 {
     public GetOrdersByAccountIdProfile()
     {
-        CreateMap<PanelProfile, ProfileDto>();
-        CreateMap<PanelTelegramuser, TelegramUserDto>();
-        CreateMap<PanelAccount, AccountDto>();
-        CreateMap<PanelProduct, ProductDto>();
+        CreateMap<PanelProfile, ProfileBaseDto>();
+        CreateMap<PanelTelegramuser, TelegramUserBaseDto>();
+        CreateMap<PanelAccount, AccountIncludeProfileDto>();
+        CreateMap<PanelProduct, ProductBaseDto>();
 
-        CreateMap<PanelOrder, GetOrdersIncludeProductDto>()
+        CreateMap<PanelOrder, GetOrdersDto>()
             .ForMember(dest => dest.FullName,
                 opt => opt.MapFrom(src =>
                     src.Account!.PanelProfile != null

@@ -1,6 +1,6 @@
 namespace AbanPay.Application.Common.DTOs;
 
-public class ProfileDto
+public class ProfileBaseDto
 {
     public int Id { get; set; }
 

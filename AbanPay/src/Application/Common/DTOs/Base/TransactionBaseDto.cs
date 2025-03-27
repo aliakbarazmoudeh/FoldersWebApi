@@ -1,6 +1,6 @@
-namespace AbanPay.Application.Common.DTOs;
+namespace AbanPay.Application.Common.DTOs.Base;
 
-public class GetTransactionsDto
+public class TransactionBaseDto
 {
     public int Id { get; set; }
     public string? FullName { get; set; }
@@ -26,6 +26,4 @@ public class GetTransactionsDto
     public int ProductId { get; set; }
 
     public int? RelatedTransactionId { get; set; }
-
-    public ProductDto? Product { get; set; }
 }

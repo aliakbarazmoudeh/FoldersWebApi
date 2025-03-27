@@ -1,12 +1,14 @@
+using AbanPay.Application.Common.DTOs.Transaction;
+
 namespace AbanPay.Application.Transaction.Queries.GetTransactions;
 
 public class GetTransactionsQueryHandler(IApplicationDbContext context, IMapper mapper)
-    : IRequestHandler<GetTransactionsQuery, PaginatedList<GetTransactionsDto>>
+    : IRequestHandler<GetTransactionsQuery, PaginatedList<GetTransactionsQueryDto>>
 {
     private readonly IApplicationDbContext _context = context;
     private readonly IMapper _mapper = mapper;
 
-    public async Task<PaginatedList<GetTransactionsDto>> Handle(GetTransactionsQuery request,
+    public async Task<PaginatedList<GetTransactionsQueryDto>> Handle(GetTransactionsQuery request,
         CancellationToken cancellationToken)
     {
         int transactionTotalNumber = await _context.PanelTransactions.CountAsync(cancellationToken);
@@ -20,11 +22,11 @@ public class GetTransactionsQueryHandler(IApplicationDbContext context, IMapper 
             .OrderByDescending(p => p.CreatedAt)
             .ToListAsync(cancellationToken);
 
-        List<GetTransactionsDto> mappedTransactions =
-            _mapper.Map<List<GetTransactionsDto>>(transactions);
+        List<GetTransactionsQueryDto> mappedTransactions =
+            _mapper.Map<List<GetTransactionsQueryDto>>(transactions);
 
 
-        return new PaginatedList<GetTransactionsDto>(mappedTransactions, transactionTotalNumber,
+        return new PaginatedList<GetTransactionsQueryDto>(mappedTransactions, transactionTotalNumber,
             request.PageNumber, request.PageSize);
     }
 }

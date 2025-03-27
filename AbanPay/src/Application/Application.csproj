@@ -28,4 +28,9 @@
         <ProjectReference Include="..\Domain\Domain.csproj"/>
     </ItemGroup>
 
+    <ItemGroup>
+      <Folder Include="Common\DTOs\Profile\" />
+      <Folder Include="Common\DTOs\Telegram\" />
+    </ItemGroup>
+
 </Project>

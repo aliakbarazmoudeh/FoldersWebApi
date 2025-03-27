@@ -1,6 +1,6 @@
 namespace AbanPay.Application.Common.DTOs;
 
-public class TelegramUserDto
+public class TelegramUserBaseDto
 {
     public int Id { get; set; }
 

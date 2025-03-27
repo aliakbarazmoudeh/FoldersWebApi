@@ -1,4 +1,5 @@
 using AbanPay.Application.Common.DTOs;
+using AbanPay.Application.Common.DTOs.Order;
 using AbanPay.Application.Order.Queries.GetOrderById;
 using AbanPay.Application.Order.Queries.GetOrders;
 using AbanPay.Application.Order.Queries.GetOrdersByAccountId;
@@ -15,7 +16,7 @@ public class OrderController(IMediator mediator) : ControllerBase
     public async Task<IActionResult> GetOrdersWithPagination(
         [FromQuery] GetOrdersQuery queryHandler, CancellationToken cancellationToken)
     {
-        PaginatedList<GetOrdersIncludeProductDto>
+        PaginatedList<GetOrdersDto>
             res = await _mediator.Send(queryHandler, cancellationToken);
     
         return Ok(res);

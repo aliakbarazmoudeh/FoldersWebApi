@@ -3,8 +3,6 @@
 public partial class PanelBank
 {
     public int Id { get; set; }
-
-    
     public required string BankName { get; set; } = null!;
 
     public string Cardnum { get; set; } = null!;

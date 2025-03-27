@@ -1,12 +1,14 @@
+using AbanPay.Application.Common.DTOs.Reservation;
+
 namespace AbanPay.Application.Reservation.Queries.GetReservations;
 
 public class GetReservationsQueryHandler(IApplicationDbContext context, IMapper mapper)
-    : IRequestHandler<GetReservationsQuery, PaginatedList<ReservationDto>>
+    : IRequestHandler<GetReservationsQuery, PaginatedList<GetReservationsQueryDto>>
 {
     private readonly IApplicationDbContext _context = context ?? throw new ArgumentNullException(nameof(context));
     private readonly IMapper _mapper = mapper ?? throw new ArgumentNullException(nameof(mapper));
 
-    public async Task<PaginatedList<ReservationDto>> Handle(GetReservationsQuery request,
+    public async Task<PaginatedList<GetReservationsQueryDto>> Handle(GetReservationsQuery request,
         CancellationToken cancellationToken)
     {
         
@@ -20,10 +22,10 @@ public class GetReservationsQueryHandler(IApplicationDbContext context, IMapper 
             .OrderByDescending(p => p.CreatedAt)
             .ToListAsync(cancellationToken);
 
-        List<ReservationDto> mappedReservations =
-            _mapper.Map<List<ReservationDto>>(reservations);
+        List<GetReservationsQueryDto> mappedReservations =
+            _mapper.Map<List<GetReservationsQueryDto>>(reservations);
 
 
-        return new PaginatedList<ReservationDto>(mappedReservations,reservationsTotalNumber,request.PageNumber,request.PageSize);
+        return new PaginatedList<GetReservationsQueryDto>(mappedReservations,reservationsTotalNumber,request.PageNumber,request.PageSize);
     }
 }

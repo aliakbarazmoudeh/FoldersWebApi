@@ -1,6 +1,6 @@
-namespace AbanPay.Application.Common.DTOs;
+namespace AbanPay.Application.Common.DTOs.Base;
 
-public class ReservationDto
+public class ReservationBaseDto
 {
     public int Id { get; set; }
 
@@ -14,9 +14,8 @@ public class ReservationDto
     public int? Duration { get; set; }
 
     public string Status { get; set; } = null!;
-
+    
     public DateTime? ApprovedAt { get; set; }
 
     public DateTime CreatedAt { get; set; }
-
 }

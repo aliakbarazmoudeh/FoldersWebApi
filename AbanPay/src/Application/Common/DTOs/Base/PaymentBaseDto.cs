@@ -1,6 +1,6 @@
-namespace AbanPay.Application.Common.DTOs;
+namespace AbanPay.Application.Common.DTOs.Base;
 
-public class PaymentDto
+public class PaymentBaseDto
 {
     public int Id { get; set; }
     public string? FullName { get; set; }
@@ -18,6 +18,4 @@ public class PaymentDto
     public DateTime UpdatedAt { get; set; }
 
     public short Status { get; set; }
-
-    public AccountDto? Account { get; set; }
 }

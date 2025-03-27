@@ -1,8 +1,9 @@
-namespace AbanPay.Application.Common.DTOs;
+namespace AbanPay.Application.Common.DTOs.Base;
 
-public class GetOrdersIncludeProductDto
+public class OrderBaseDto
 {
     public int Id { get; set; }
+    
     public string? FullName { get; set; }
 
     public decimal Amount { get; set; }
@@ -34,7 +35,4 @@ public class GetOrdersIncludeProductDto
     public DateTime UpdatedAt { get; set; }
 
     public int ProductId { get; set; }
-
-    public ProductDto? Product { get; set; }
-    public AccountDto? Account { get; set; }
 }

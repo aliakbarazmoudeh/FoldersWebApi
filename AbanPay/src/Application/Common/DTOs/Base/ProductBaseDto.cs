@@ -1,9 +1,7 @@
-namespace AbanPay.Application.Common.DTOs;
+namespace AbanPay.Application.Common.DTOs.Base;
 
-public class ProductDto
+public class ProductBaseDto 
 {
-    public int Id { get; set; }
-
     public string Iso { get; set; } = null!;
 
     public string? Name { get; set; }
@@ -22,5 +20,5 @@ public class ProductDto
 
     public int? SortOrder { get; set; }
 
-    public short Type { get; set; }    
+    public short Type { get; set; }
 }

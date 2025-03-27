@@ -1,5 +1,6 @@
 using AbanPay.Application.Account.Queries.GetAccountById;
 using AbanPay.Application.Account.Queries.GetAccounts;
+using AbanPay.Application.Common.DTOs.Account;
 
 namespace AbanPay.Web.Controllers;
 
@@ -13,7 +14,7 @@ public class AccountController(IMediator mediator) : ControllerBase
     public async Task<IActionResult> GetAccountById([FromRoute] GetAccountByIdQuery query,
         CancellationToken cancellationToken)
     {
-        Result<AccountDto> result = await _mediator.Send(query, cancellationToken);
+        Result<AccountIncludeProfileDto> result = await _mediator.Send(query, cancellationToken);
 
         if (result.Succeeded is not true)
             return ResultMapper.ToActionResult(result, this);
