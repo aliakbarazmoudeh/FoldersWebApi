@@ -13,9 +13,9 @@ public static class DependencyInjection
         
         services.AddCors(options =>
         {
-            options.AddPolicy("AllowLocalhost", builder =>
+            options.AddPolicy("AllowAll", builder =>
             {
-                builder.WithOrigins("http://localhost")
+                builder.WithOrigins()
                     .AllowAnyMethod()
                     .AllowAnyHeader();
             });

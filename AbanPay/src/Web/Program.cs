@@ -11,7 +11,8 @@ builder.Services.AddWebServices();
 
 var app = builder.Build();
 
-app.UseCors("AllowLocalhost");
+
+app.UseCors("AllowAll");
 
 app.UseRateLimiter();
 
@@ -29,9 +30,10 @@ app.UseSwaggerUi();
 
 if (app.Environment.IsDevelopment())
 {
-    app.UseExceptionHandler("/Home/Error");
     app.UseHsts();
 }
+
+app.UseExceptionHandler("/api/error");
 
 app.UseHttpsRedirection();
 
