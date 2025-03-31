@@ -1,27 +1,25 @@
+using System.Linq.Expressions;
 using AbanPay.Application.Common.DTOs.Order;
 
 namespace AbanPay.Application.Order.Queries.GetOrders;
 
-public class GetOrdersQueryHandler(IApplicationDbContext context, IMapper mapper)
+public class GetOrdersQueryHandler(IMapper mapper, IGenericRepository<PanelOrder> repository)
     : IRequestHandler<GetOrdersQuery, PaginatedList<GetOrdersDto>>
 {
-    private readonly IApplicationDbContext _context = context ?? throw new ArgumentNullException(nameof(context));
     private readonly IMapper _mapper = mapper ?? throw new ArgumentNullException(nameof(mapper));
+    private readonly IGenericRepository<PanelOrder> _repository = repository ?? throw new ArgumentNullException(nameof(repository));
 
     public async Task<PaginatedList<GetOrdersDto>> Handle(GetOrdersQuery request,
         CancellationToken cancellationToken)
     {
-        int ordersTotalNumber = await _context.PanelOrders.CountAsync(cancellationToken);
+        int ordersTotalNumber = await _repository.CountAsync(cancellationToken);
 
-        List<PanelOrder> orders = await _context.PanelOrders
-            .Skip((request.PageNumber - 1) * request.PageSize)
-            .Take(request.PageSize)
-            .Include(x => x.Account!.PanelProfile)
-            .Include(x => x.Product)
-            .Include(x => x.Account!.PanelTelegramuser)
-            .OrderByDescending(p => p.CreatedAt)
-            .ToListAsync(cancellationToken);
-
+        IReadOnlyList<PanelOrder> orders = await _repository.GetPaginatedAsync(
+            pageNumber: request.PageNumber,
+            pageSize: request.PageSize,
+            orderBy: query => query.OrderByDescending(order => order.CreatedAt),
+            includes: query => query.Include(order => order.Account).ThenInclude(account =>account!.PanelProfile),
+            cancellationToken: cancellationToken);
 
         List<GetOrdersDto> ordersDto = _mapper.Map<List<GetOrdersDto>>(orders);
 

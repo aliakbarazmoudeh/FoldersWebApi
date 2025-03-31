@@ -1,7 +1,6 @@
-﻿using System.Text.Json.Serialization;
-// using Azure.Identity;
+﻿using System.Reflection;
+using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.RateLimiting;
-
 
 namespace AbanPay.Web;
 
@@ -11,11 +10,14 @@ public static class DependencyInjection
     {
         services.AddDatabaseDeveloperPageExceptionFilter();
         
+        
+        
         services.AddCors(options =>
         {
             options.AddPolicy("AllowAll", builder =>
-            {
-                builder.WithOrigins()
+            {   
+                builder
+                    .AllowAnyOrigin()
                     .AllowAnyMethod()
                     .AllowAnyHeader();
             });
@@ -33,12 +35,16 @@ public static class DependencyInjection
         });
 
         services.AddHttpContextAccessor();
+        
+        
+        
 
         services.AddExceptionHandler<CustomExceptionHandler>();
 
         services.AddControllers().AddJsonOptions(options =>
         {
             options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
+            
         });
         
         services.AddEndpointsApiExplorer();

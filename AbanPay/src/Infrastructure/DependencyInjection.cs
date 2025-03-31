@@ -1,9 +1,11 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using System.Reflection;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using AbanPay.Application.Common.Interfaces;
 using AbanPay.Infrastructure.Data;
+using AbanPay.Infrastructure.Data.Repository;
 
 namespace AbanPay.Infrastructure;
 
@@ -28,6 +30,16 @@ public static class DependencyInjection
         });
 
         services.AddScoped<IApplicationDbContext>(provider => provider.GetRequiredService<ApplicationDbContext>());
+        services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
+        
+        Assembly assembly = Assembly.GetExecutingAssembly();
+        foreach (var type in assembly.GetTypes()
+                     .Where(t => t.IsClass && !t.IsAbstract && t.BaseType != null 
+                                 && t.BaseType.IsGenericType
+                                 && t.BaseType.GetGenericTypeDefinition() == typeof(GenericRepository<>)))
+        {
+            services.AddScoped(type);
+        }
 
         return services;
     }
