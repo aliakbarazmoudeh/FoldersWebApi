@@ -12,7 +12,7 @@ public class GetReservationsByAccountIdQueryValidator : AbstractValidator<GetRes
         
         RuleFor(q => q.PageSize)
             .GreaterThan(0).WithMessage("PageSize should be greater than 0")
-            .LessThanOrEqualTo(15).WithMessage("PageSize should be less than or equal to 15");
+            .LessThanOrEqualTo(30).WithMessage("PageSize should be less than or equal to 15");
 
     }
 }

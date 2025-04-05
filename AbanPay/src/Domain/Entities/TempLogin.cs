@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace AbanPay.Domain.Entities
 {
     [Table("temp_login")] // Specifies the exact table name in the database
-    public class TempLogin
+    public partial class TempLogin
     {
         [Key] // Marks this as the primary key
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)] // Specifies auto-increment

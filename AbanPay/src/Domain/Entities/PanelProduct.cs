@@ -1,6 +1,6 @@
 ﻿namespace AbanPay.Domain.Entities;
 
-public class PanelProduct
+public partial class PanelProduct
 {
     public int Id { get; set; }
 

@@ -3,7 +3,7 @@ using Newtonsoft.Json;
 
 namespace AbanPay.Domain.Entities;
 
-public class PanelAccount
+public partial class PanelAccount
 {
     public int Id { get; set; }
 

@@ -1,19 +1,16 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using AbanPay.Application.Common.Interfaces;
 using AbanPay.Domain.Entities;
+using AbanPay.Domain.Events;
+using MediatR;
 
 namespace AbanPay.Infrastructure.Data;
 
-public partial class ApplicationDbContext : DbContext, IApplicationDbContext
+public partial class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options, IPublisher publisher)
+    : DbContext(options), IApplicationDbContext
 {
-    public ApplicationDbContext()
-    {
-    }
+    private readonly IPublisher _publisher = publisher;
 
-    public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
-        : base(options)
-    {
-    }
 
     public virtual DbSet<AuthGroup> AuthGroups { get; set; }
 
@@ -962,4 +959,21 @@ public partial class ApplicationDbContext : DbContext, IApplicationDbContext
     }
 
     partial void OnModelCreatingPartial(ModelBuilder modelBuilder);
+
+    public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default(CancellationToken))
+    {
+        var domainEvents = ChangeTracker.Entries<Entity>()
+            .Select(e => e.Entity)
+            .Where(e => e.GetDomainEvents().Any())
+            .SelectMany(e => e.GetDomainEvents());
+
+        var result = await base.SaveChangesAsync(cancellationToken);
+        
+        foreach (var domainEvent in domainEvents)
+        {
+            await _publisher.Publish(domainEvents, cancellationToken);
+        }
+
+        return result;
+    }
 }
