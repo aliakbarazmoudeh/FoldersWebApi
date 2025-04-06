@@ -1,4 +1,6 @@
 using AbanPay.Application.Common.DTOs.Order;
+using AbanPay.Application.Order.Commands.DeleteOrderById;
+using AbanPay.Application.Order.Commands.UpdateOrderById;
 using AbanPay.Application.Order.Queries.GetOrderById;
 using AbanPay.Application.Order.Queries.GetOrders;
 using AbanPay.Application.Order.Queries.GetOrdersByAccountId;
@@ -42,5 +44,28 @@ public class OrderController(IMediator mediator) : ControllerBase
             return ResultMapper.ToActionResult(result, this);
 
         return Ok(result.Value);
+    }
+
+    [HttpPut("{OrderId}")]
+    public async Task<IActionResult> UpdateOrderById([FromBody] UpdateOrderByIdCommand command,
+        CancellationToken cancellationToken)
+    {
+        Result result = await _mediator.Send(command, cancellationToken);
+        
+        if (result.Succeeded is not true)
+            return ResultMapper.ToActionResult(result, this);
+        
+        return Ok(new {msg = "order updated to new information's successfully"}) ;
+    }
+    [HttpDelete("{OrderId}")]
+    public async Task<IActionResult> DeleteOrderById([FromBody] DeleteOrderByIdCommand command,
+        CancellationToken cancellationToken)
+    {
+        Result result = await _mediator.Send(command, cancellationToken);
+        
+        if (result.Succeeded is not true)
+            return ResultMapper.ToActionResult(result, this);
+        
+        return Ok(new {msg = "order deleted successfully"});
     }
 }

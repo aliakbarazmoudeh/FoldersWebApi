@@ -1,3 +1,5 @@
+using AbanPay.Application.Reservation.Commands.DeleteReservationById;
+using AbanPay.Application.Reservation.Commands.UpdateReservationById;
 using AbanPay.Application.Reservation.Queries.GetReservationById;
 using AbanPay.Application.Reservation.Queries.GetReservations;
 using AbanPay.Application.Reservation.Queries.GetReservationsByAccountId;
@@ -34,5 +36,29 @@ public class ReservationController(IMediator mediator) : ControllerBase
         CancellationToken cancellationToken)
     {
         return Ok(await _mediator.Send(query, cancellationToken));
+    }
+    
+    [HttpPut("{ReservationId}")]
+    public async Task<IActionResult> UpdateReservationById([FromRoute] UpdateReservationByIdCommand query,
+        CancellationToken cancellationToken)
+    {
+        Result result = await _mediator.Send(query, cancellationToken);
+    
+        if (result.Succeeded is false)
+            return ResultMapper.ToActionResult(result, this);
+    
+        return Ok(new {msg = "reservation updated successfully"});
+    }
+    
+    [HttpDelete("{ReservationId}")]
+    public async Task<IActionResult> GetReservationById([FromRoute] DeleteReservationByIdCommand query,
+        CancellationToken cancellationToken)
+    {
+        Result result = await _mediator.Send(query, cancellationToken);
+    
+        if (result.Succeeded is false)
+            return ResultMapper.ToActionResult(result, this);
+    
+        return Ok(new {msg = "reservation deleted successfully"});
     }
 }

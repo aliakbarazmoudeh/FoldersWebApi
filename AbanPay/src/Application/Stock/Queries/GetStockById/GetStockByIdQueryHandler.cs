@@ -1,4 +1,4 @@
-namespace AbanPay.Application.Product.Queries.GetProductById;
+namespace AbanPay.Application.Stock.Queries.GetStockById;
 
 public class GetStockByIdQueryHandler(IApplicationDbContext context)
     : IRequestHandler<GetStockByIdQuery, Result<PanelStock>>

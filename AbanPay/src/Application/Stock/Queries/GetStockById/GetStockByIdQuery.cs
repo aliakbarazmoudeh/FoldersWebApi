@@ -1,4 +1,4 @@
-namespace AbanPay.Application.Product.Queries.GetProductById;
+namespace AbanPay.Application.Stock.Queries.GetStockById;
 
 public record GetStockByIdQuery : IRequest<Result<PanelStock>>
 {

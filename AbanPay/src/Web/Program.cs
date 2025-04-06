@@ -41,5 +41,12 @@ app.UseStaticFiles();
 
 app.Run();
 
+
+// Todo: Add CRUD Operation for Profile Services 
+
+// Todo: Ask, when we delete order, what kind of records from related tables also should remove.
+
+// Todo: Add Wallet Controller for Updating and Deleting Order and Transaction Services. 
+
 // TODO: you have added todo model and related files in other layers,
 //  dont forget to clean up the messed up.

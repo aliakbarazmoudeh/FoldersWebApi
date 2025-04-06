@@ -1,6 +1,5 @@
 using AbanPay.Application.Common.DTOs.Account;
 using AbanPay.Application.Common.DTOs.Base;
-using AbanPay.Application.Common.DTOs.Product;
 using AbanPay.Application.Common.DTOs.Transaction;
 
 namespace AbanPay.Application.Common.Mappings.Transaction;

@@ -1,4 +1,4 @@
-using AbanPay.Application.Common.DTOs.Product;
+using AbanPay.Application.Common.DTOs.Stock;
 
 namespace AbanPay.Application.Product.Commands.CreateStock;
 

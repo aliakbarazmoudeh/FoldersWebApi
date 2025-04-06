@@ -7,5 +7,7 @@ public enum ResultErrorType
     BadRequest,      // Invalid input (e.g., wrong password)
     Unauthorized,    // Authentication/authorization failure
     InternalServer,
+    DatabaseError,
+    OperationCanceled,
     GeneralError     // Catch-all for unspecified errors
 }

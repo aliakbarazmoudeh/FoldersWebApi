@@ -1,4 +1,4 @@
-namespace AbanPay.Application.Product.Queries.GetProducts;
+namespace AbanPay.Application.Stock.Queries.GetStocks;
 
 public class GetStocksQueryValidator : AbstractValidator<GetStocksQuery>
 {

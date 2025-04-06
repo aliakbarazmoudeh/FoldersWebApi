@@ -1,7 +1,7 @@
 using AbanPay.Application.Product.Commands.CreateStock;
 using AbanPay.Application.Product.Commands.UpdateProductById;
-using AbanPay.Application.Product.Queries.GetProductById;
-using AbanPay.Application.Product.Queries.GetProducts;
+using AbanPay.Application.Stock.Queries.GetStockById;
+using AbanPay.Application.Stock.Queries.GetStocks;
 
 namespace AbanPay.Web.Controllers;
 
