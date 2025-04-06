@@ -5,7 +5,7 @@ namespace AbanPay.Application.Payment.Queries.GetPaymentById;
 public class GetPaymentByIdQueryHandler(IApplicationDbContext context)
     : IRequestHandler<GetPaymentByIdQuery, Result<PanelPayment?>>
 {
-    private readonly IApplicationDbContext _context = context;
+    private readonly IApplicationDbContext _context = context ?? throw new ArgumentNullException(nameof(context));
 
     public async Task<Result<PanelPayment?>> Handle(GetPaymentByIdQuery request, CancellationToken cancellationToken)
     {

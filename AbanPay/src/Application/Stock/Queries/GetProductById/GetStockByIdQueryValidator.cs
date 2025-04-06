@@ -1,10 +1,10 @@
 namespace AbanPay.Application.Product.Queries.GetProductById;
 
-public class GetProductByIdQueryValidator : AbstractValidator<GetProductByIdQuery>
+public class GetStockByIdQueryValidator : AbstractValidator<GetStockByIdQuery>
 {
-    public GetProductByIdQueryValidator()
+    public GetStockByIdQueryValidator()
     {
-        RuleFor(q => q.ProductId)
+        RuleFor(q => q.StockId)
             .GreaterThan(0).WithMessage("Product ID should be greater than 0");
     }
 }

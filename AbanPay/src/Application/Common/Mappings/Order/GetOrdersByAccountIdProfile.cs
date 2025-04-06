@@ -11,14 +11,9 @@ public class GetOrdersByAccountIdProfile : Profile
     {
         CreateMap<PanelProfile, ProfileBaseDto>();
         CreateMap<PanelTelegramuser, TelegramUserBaseDto>();
-        CreateMap<PanelAccount, AccountIncludeProfileDto>();
-        CreateMap<PanelProduct, ProductBaseDto>();
+        CreateMap<PanelAccount, AccountBaseDto>();
+        CreateMap<PanelProduct, StockBaseDto>();
 
-        CreateMap<PanelOrder, GetOrdersDto>()
-            .ForMember(dest => dest.FullName,
-                opt => opt.MapFrom(src =>
-                    src.Account!.PanelProfile != null
-                        ? src.Account.PanelProfile!.ProfileName
-                        : src.Account.PanelTelegramuser!.Fullname));
+        CreateMap<PanelOrder, GetOrdersDto>();
     }
 }

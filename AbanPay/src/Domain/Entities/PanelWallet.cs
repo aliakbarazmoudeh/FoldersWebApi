@@ -1,4 +1,7 @@
-﻿namespace AbanPay.Domain.Entities;
+﻿using System;
+using System.Collections.Generic;
+
+namespace AbanPay.Domain.Entities;
 
 public partial class PanelWallet
 {
@@ -12,9 +15,9 @@ public partial class PanelWallet
 
     public int AccountId { get; set; }
 
-    public int ProductId { get; set; }
+    public int StockId { get; set; }
 
     public virtual PanelAccount Account { get; set; } = null!;
 
-    public virtual PanelProduct Product { get; set; } = null!;
+    public virtual PanelStock Stock { get; set; } = null!;
 }

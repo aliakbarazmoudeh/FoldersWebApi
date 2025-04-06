@@ -1,4 +1,7 @@
-﻿namespace AbanPay.Domain.Entities;
+﻿using System;
+using System.Collections.Generic;
+
+namespace AbanPay.Domain.Entities;
 
 public partial class PanelSurvey
 {

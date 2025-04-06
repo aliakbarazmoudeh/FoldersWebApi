@@ -1,8 +1,8 @@
 namespace AbanPay.Application.Product.Queries.GetProducts;
 
-public class GetProductsQueryValidator : AbstractValidator<GetProductsQuery>
+public class GetStocksQueryValidator : AbstractValidator<GetStocksQuery>
 {
-    public GetProductsQueryValidator()
+    public GetStocksQueryValidator()
     {
         RuleFor(q => q.PageNumber)
             .GreaterThan(0).WithMessage("PageNumber should be greater than 0");

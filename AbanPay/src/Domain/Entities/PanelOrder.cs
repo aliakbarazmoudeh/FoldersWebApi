@@ -1,4 +1,7 @@
-﻿namespace AbanPay.Domain.Entities;
+﻿using System;
+using System.Collections.Generic;
+
+namespace AbanPay.Domain.Entities;
 
 public partial class PanelOrder
 {
@@ -16,13 +19,13 @@ public partial class PanelOrder
 
     public bool ConvertToUsd { get; set; }
 
-    public string? Item { get; set; }
+    public string Item { get; set; } = null!;
 
-    public bool Type { get; set; }
+    public bool Action { get; set; }
 
     public string? Comment { get; set; }
 
-    public short MsgId { get; set; }
+    public short PvMsgId { get; set; }
 
     public short Status { get; set; }
 
@@ -34,9 +37,19 @@ public partial class PanelOrder
 
     public int AccountId { get; set; }
 
-    public int ProductId { get; set; }
+    public int StockId { get; set; }
 
-    public PanelAccount? Account { get; set; }
+    public short GpMsgId { get; set; }
 
-    public PanelProduct? Product { get; set; }
+    public int? StockSnappshotId { get; set; }
+
+    public virtual PanelAccount Account { get; set; } = null!;
+
+    public virtual PanelAssignedorder? PanelAssignedorder { get; set; }
+
+    public virtual PanelReservation? PanelReservation { get; set; }
+
+    public virtual PanelStock Stock { get; set; } = null!;
+
+    public virtual PanelStocksnappshot? StockSnappshot { get; set; }
 }

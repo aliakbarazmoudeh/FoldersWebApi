@@ -1,5 +1,5 @@
-﻿using System.Text.Json.Serialization;
-using Newtonsoft.Json;
+﻿using System;
+using System.Collections.Generic;
 
 namespace AbanPay.Domain.Entities;
 
@@ -16,21 +16,34 @@ public partial class PanelAccount
     public DateTime CreatedAt { get; set; }
 
     public DateTime UpdatedAt { get; set; }
-    
-    public virtual ICollection<PanelOrder>? PanelOrders { get; set; }
 
-    public ICollection<PanelPayment>? PanelPayments { get; set; }
+    public bool HasProfile { get; set; }
 
-    public PanelProfile? PanelProfile { get; set; }
+    public string Name { get; set; } = null!;
 
-    public ICollection<PanelReservation>? PanelReservations { get; set; }
+    public int? ReferredById { get; set; }
 
-    public ICollection<PanelSurvey>? PanelSurveys { get; set; }
+    public virtual ICollection<PanelAccount> InverseReferredBy { get; set; } = new List<PanelAccount>();
 
-    [System.Text.Json.Serialization.JsonIgnore]
-    public PanelTelegramuser? PanelTelegramuser { get; set; }
+    public virtual ICollection<PanelAssignedorder> PanelAssignedorders { get; set; } = new List<PanelAssignedorder>();
 
-    public ICollection<PanelTransaction>? PanelTransactions { get; set; }
+    public virtual ICollection<PanelOfflist> PanelOfflists { get; set; } = new List<PanelOfflist>();
 
-    public ICollection<PanelWallet>? PanelWallets { get; set; }
+    public virtual ICollection<PanelOrder> PanelOrders { get; set; } = new List<PanelOrder>();
+
+    public virtual ICollection<PanelPayment> PanelPayments { get; set; } = new List<PanelPayment>();
+
+    public virtual PanelProfile? PanelProfile { get; set; }
+
+    public virtual ICollection<PanelReservation> PanelReservations { get; set; } = new List<PanelReservation>();
+
+    public virtual ICollection<PanelSurvey> PanelSurveys { get; set; } = new List<PanelSurvey>();
+
+    public virtual PanelTelegramuser? PanelTelegramuser { get; set; }
+
+    public virtual ICollection<PanelTransaction> PanelTransactions { get; set; } = new List<PanelTransaction>();
+
+    public virtual ICollection<PanelWallet> PanelWallets { get; set; } = new List<PanelWallet>();
+
+    public virtual PanelAccount? ReferredBy { get; set; }
 }

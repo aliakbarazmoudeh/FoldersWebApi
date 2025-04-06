@@ -9,13 +9,8 @@ public class GetTransactionsProfile : Profile
 {
     public GetTransactionsProfile()
     {
-        CreateMap<PanelProduct, ProductBaseDto>();
-        CreateMap<PanelAccount, AccountIncludeProfileDto>();
-        CreateMap<PanelTransaction, GetTransactionsQueryDto>()
-            .ForMember(dest => dest.FullName,
-            opt => opt.MapFrom(src =>
-                src.Account!.PanelProfile != null
-                    ? src.Account.PanelProfile!.ProfileName
-                    : src.Account.PanelTelegramuser!.Fullname));
+        CreateMap<PanelStock, StockBaseDto>();
+        CreateMap<PanelAccount, AccountBaseDto>();
+        CreateMap<PanelTransaction, GetTransactionsQueryDto>();
     }
 }

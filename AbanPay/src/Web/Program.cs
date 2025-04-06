@@ -41,7 +41,5 @@ app.UseStaticFiles();
 
 app.Run();
 
-// TODO: sync the project with the new schema.
-
 // TODO: you have added todo model and related files in other layers,
 //  dont forget to clean up the messed up.

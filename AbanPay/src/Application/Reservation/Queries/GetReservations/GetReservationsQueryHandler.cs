@@ -1,4 +1,5 @@
 using AbanPay.Application.Common.DTOs.Reservation;
+using AbanPay.Domain.TestEntities;
 
 namespace AbanPay.Application.Reservation.Queries.GetReservations;
 
@@ -17,11 +18,10 @@ public class GetReservationsQueryHandler(IApplicationDbContext context, IMapper 
         List<PanelReservation> reservations = await _context.PanelReservations
             .Skip((request.PageNumber - 1) * request.PageSize)
             .Take(request.PageSize)
-            .Include(x => x.Account!.PanelProfile)
-            .Include(x => x.Account!.PanelTelegramuser)
+            .Include(p => p.Account)
             .OrderByDescending(p => p.CreatedAt)
             .ToListAsync(cancellationToken);
-
+        
         List<GetReservationsQueryDto> mappedReservations =
             _mapper.Map<List<GetReservationsQueryDto>>(reservations);
 

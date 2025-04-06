@@ -5,12 +5,13 @@ namespace AbanPay.Application.Reservation.Queries.GetReservationById;
 public class GetReservationByIdQueryHandler(IApplicationDbContext context)
     : IRequestHandler<GetReservationByIdQuery, Result<PanelReservation?>>
 {
-    private readonly IApplicationDbContext _context = context;
+    private readonly IApplicationDbContext _context = context ?? throw new ArgumentNullException(nameof(context));
 
     public async Task<Result<PanelReservation?>> Handle(GetReservationByIdQuery request,
         CancellationToken cancellationToken)
     {
         PanelReservation? reservation = await _context.PanelReservations
+            .Include(p => p.Account)
             .FirstOrDefaultAsync(x => x.Id == request.ReservationId, cancellationToken);
 
         if (reservation is null)

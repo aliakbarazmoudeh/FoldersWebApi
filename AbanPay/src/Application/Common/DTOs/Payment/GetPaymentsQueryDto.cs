@@ -7,5 +7,5 @@ namespace AbanPay.Application.Common.DTOs.Payment;
 public class GetPaymentsQueryDto : PaymentBaseDto
 {
     [JsonPropertyOrder(1)]
-    public AccountIncludeProfileDto? Account { get; set; }
+    public AccountBaseDto? Account { get; set; }
 }

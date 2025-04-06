@@ -3,6 +3,8 @@ namespace AbanPay.Application.Common.DTOs.Base;
 public class AccountBaseDto
 {
     public int Id { get; set; }
+    
+    public string Name { get; set; } = null!;
 
     public short? Code { get; set; }
 

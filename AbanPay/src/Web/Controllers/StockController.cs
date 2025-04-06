@@ -1,4 +1,4 @@
-using AbanPay.Application.Product.Commands.CreateProduct;
+using AbanPay.Application.Product.Commands.CreateStock;
 using AbanPay.Application.Product.Commands.UpdateProductById;
 using AbanPay.Application.Product.Queries.GetProductById;
 using AbanPay.Application.Product.Queries.GetProducts;
@@ -6,16 +6,16 @@ using AbanPay.Application.Product.Queries.GetProducts;
 namespace AbanPay.Web.Controllers;
 
 [ApiController]
-[Route("api/products")]
-public class ProductController(IMediator mediator) : ControllerBase
+[Route("api/stocks")]
+public class StockController(IMediator mediator) : ControllerBase
 {
     private readonly IMediator _mediator = mediator;
 
     [HttpGet("{ProductId}")]
-    public async Task<IActionResult> GetProductById([FromRoute] GetProductByIdQuery query,
+    public async Task<IActionResult> GetStockById([FromRoute] GetStockByIdQuery query,
         CancellationToken cancellationToken)
     {
-        Result<PanelProduct> result = await _mediator.Send(query, cancellationToken);
+        Result<PanelStock> result = await _mediator.Send(query, cancellationToken);
 
         if (result.Succeeded is not true)
             return ResultMapper.ToActionResult(result, this);
@@ -24,13 +24,13 @@ public class ProductController(IMediator mediator) : ControllerBase
     }
 
     [HttpGet]
-    public async Task<IActionResult> GetProductsWithPagination([FromQuery] GetProductsQuery query)
+    public async Task<IActionResult> GetStocksWithPagination([FromQuery] GetStocksQuery query)
     {
         return Ok(await _mediator.Send(query));
     }
 
     [HttpPost]
-    public async Task<IActionResult> CreateProduct([FromBody] CreateProductCommand command)
+    public async Task<IActionResult> CreateStock([FromBody] CreateStockCommand command)
     {
         Result result = await _mediator.Send(command);
 
@@ -41,7 +41,7 @@ public class ProductController(IMediator mediator) : ControllerBase
     }
 
     [HttpPut]
-    public async Task<IActionResult> UpdateProductById([FromBody] UpdateProductByIdCommand command,
+    public async Task<IActionResult> UpdateStockById([FromBody] UpdateStockByIdCommand command,
         CancellationToken cancellationToken)
     {
         Result result = await _mediator.Send(command, cancellationToken);

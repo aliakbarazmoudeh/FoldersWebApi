@@ -4,8 +4,6 @@ public class OrderBaseDto
 {
     public int Id { get; set; }
     
-    public string? FullName { get; set; }
-
     public decimal Amount { get; set; }
 
     public long Price { get; set; }

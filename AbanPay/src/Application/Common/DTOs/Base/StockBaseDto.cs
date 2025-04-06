@@ -1,6 +1,6 @@
 namespace AbanPay.Application.Common.DTOs.Base;
 
-public class ProductBaseDto 
+public class StockBaseDto 
 {
     public string Iso { get; set; } = null!;
 

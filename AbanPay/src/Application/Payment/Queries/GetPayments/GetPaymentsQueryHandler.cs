@@ -16,8 +16,7 @@ public class GetPaymentsQueryHandler(IApplicationDbContext context,IMapper mappe
         List<PanelPayment> payments = await context.PanelPayments
             .Skip((request.PageNumber - 1) * request.PageSize)
             .Take(request.PageSize)
-            .Include(x => x.Account!.PanelProfile)
-            .Include(x => x.Account!.PanelTelegramuser)
+            .Include(p => p.Account)
             .OrderByDescending(p => p.CreatedAt)
             .ToListAsync(cancellationToken);
         

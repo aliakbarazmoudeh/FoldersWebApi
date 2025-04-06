@@ -1,6 +1,9 @@
-﻿namespace AbanPay.Domain.Entities;
+﻿using System;
+using System.Collections.Generic;
 
-    public partial class AuthGroup
+namespace AbanPay.Domain.Entities;
+
+public partial class AuthGroup
 {
     public int Id { get; set; }
 

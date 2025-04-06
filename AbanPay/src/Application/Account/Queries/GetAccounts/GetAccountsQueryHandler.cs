@@ -3,7 +3,7 @@ namespace AbanPay.Application.Account.Queries.GetAccounts;
 public class GetAccountsQueryHandler(IApplicationDbContext context)
     : IRequestHandler<GetAccountsQuery, PaginatedList<PanelAccount>>
 {
-    private readonly IApplicationDbContext _context = context;
+    private readonly IApplicationDbContext _context = context ?? throw new ArgumentNullException(nameof(context));
 
     public async Task<PaginatedList<PanelAccount>> Handle(GetAccountsQuery request,
         CancellationToken cancellationToken)
@@ -14,12 +14,10 @@ public class GetAccountsQueryHandler(IApplicationDbContext context)
             .Skip((request.PageNumber - 1) * request.PageSize)
             .Take(request.PageSize)
             .OrderByDescending(x => x.CreatedAt)
-            .Include(x => x.PanelTelegramuser)
-            .Include(x => x.PanelProfile)
             .ToListAsync(cancellationToken);
-
+        
         PaginatedList<PanelAccount> paginatedAccountList =
-            new PaginatedList<PanelAccount>(accounts, totalAccountNumber, request.PageNumber, request.PageSize);
+            new(accounts, totalAccountNumber, request.PageNumber, request.PageSize);
 
         return paginatedAccountList;
     }

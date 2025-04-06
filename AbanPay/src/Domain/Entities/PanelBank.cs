@@ -1,9 +1,13 @@
-﻿namespace AbanPay.Domain.Entities;
+﻿using System;
+using System.Collections.Generic;
+
+namespace AbanPay.Domain.Entities;
 
 public partial class PanelBank
 {
     public int Id { get; set; }
-    public required string BankName { get; set; } = null!;
+
+    public string BankName { get; set; } = null!;
 
     public string Cardnum { get; set; } = null!;
 
