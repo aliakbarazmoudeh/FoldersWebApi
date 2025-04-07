@@ -2,11 +2,11 @@ using Microsoft.Extensions.Logging;
 
 namespace AbanPay.Application.Transaction.Commands.UpdateTransactionById;
 
-public class UpdateTransactionByIdCommandHandler(IApplicationDbContext context, IMapper mapper, ILogger logger) : IRequestHandler<UpdateTransactionByIdCommand, Result>
+public class UpdateTransactionByIdCommandHandler(IApplicationDbContext context, IMapper mapper, ILogger<UpdateTransactionByIdCommandHandler> logger) : IRequestHandler<UpdateTransactionByIdCommand, Result>
 {
     private readonly IApplicationDbContext _context = context ?? throw new ArgumentNullException(nameof(context));
     private readonly IMapper _mapper = mapper ?? throw new ArgumentNullException(nameof(mapper));
-    private readonly ILogger _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+    private readonly ILogger<UpdateTransactionByIdCommandHandler> _logger = logger ?? throw new ArgumentNullException(nameof(logger));
 
     public async Task<Result> Handle(UpdateTransactionByIdCommand request, CancellationToken cancellationToken)
     {

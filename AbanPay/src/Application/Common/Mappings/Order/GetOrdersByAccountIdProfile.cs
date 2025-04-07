@@ -11,7 +11,7 @@ public class GetOrdersByAccountIdProfile : Profile
         CreateMap<PanelProfile, ProfileBaseDto>();
         CreateMap<PanelTelegramuser, TelegramUserBaseDto>();
         CreateMap<PanelAccount, AccountBaseDto>();
-        CreateMap<PanelProduct, StockBaseDto>();
+        CreateMap<PanelStock, StockBaseDto>();
 
         CreateMap<PanelOrder, GetOrdersDto>();
     }

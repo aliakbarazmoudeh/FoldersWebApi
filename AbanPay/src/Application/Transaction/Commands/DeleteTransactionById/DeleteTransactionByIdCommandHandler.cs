@@ -2,10 +2,10 @@ using Microsoft.Extensions.Logging;
 
 namespace AbanPay.Application.Transaction.Commands.DeleteTransactionById;
 
-public class DeleteTransactionByIdCommandHandler(IApplicationDbContext context, ILogger logger) : IRequestHandler<DeleteTransactionByIdCommand , Result>
+public class DeleteTransactionByIdCommandHandler(IApplicationDbContext context, ILogger<DeleteTransactionByIdCommandHandler> logger) : IRequestHandler<DeleteTransactionByIdCommand , Result>
 {
     private readonly IApplicationDbContext _context = context ?? throw new ArgumentNullException(nameof(context));
-    private readonly ILogger _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+    private readonly ILogger<DeleteTransactionByIdCommandHandler> _logger = logger ?? throw new ArgumentNullException(nameof(logger));
 
     public async Task<Result> Handle(DeleteTransactionByIdCommand request, CancellationToken cancellationToken)
     {

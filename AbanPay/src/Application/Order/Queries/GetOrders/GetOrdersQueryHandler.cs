@@ -6,7 +6,9 @@ public class GetOrdersQueryHandler(IMapper mapper, IGenericRepository<PanelOrder
     : IRequestHandler<GetOrdersQuery, PaginatedList<GetOrdersDto>>
 {
     private readonly IMapper _mapper = mapper ?? throw new ArgumentNullException(nameof(mapper));
-    private readonly IGenericRepository<PanelOrder> _orderRepository = repository ?? throw new ArgumentNullException(nameof(repository));
+
+    private readonly IGenericRepository<PanelOrder> _orderRepository =
+        repository ?? throw new ArgumentNullException(nameof(repository));
 
     public async Task<PaginatedList<GetOrdersDto>> Handle(GetOrdersQuery request,
         CancellationToken cancellationToken)
@@ -17,7 +19,10 @@ public class GetOrdersQueryHandler(IMapper mapper, IGenericRepository<PanelOrder
             pageNumber: request.PageNumber,
             pageSize: request.PageSize,
             orderBy: query => query.OrderByDescending(order => order.CreatedAt),
-            includes: query => query.Include(order => order.Account),
+            includes: query => query
+                .Include(order => order.Account)
+                .Include(order => order.Stock)
+                .Include(x => x.StockSnappshot),
             cancellationToken: cancellationToken);
 
         List<GetOrdersDto> ordersDto = _mapper.Map<List<GetOrdersDto>>(orders);

@@ -2,11 +2,11 @@ using Microsoft.Extensions.Logging;
 
 namespace AbanPay.Application.Reservation.Commands.UpdateReservationById;
 
-public class UpdateReservationByIdCommandHandler(IApplicationDbContext context, ILogger logger, IMapper mapper)
+public class UpdateReservationByIdCommandHandler(IApplicationDbContext context, ILogger<UpdateReservationByIdCommandHandler> logger, IMapper mapper)
     : IRequestHandler<UpdateReservationByIdCommand, Result>
 {
     private readonly IApplicationDbContext _context = context ?? throw new ArgumentNullException(nameof(context));
-    private readonly ILogger _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+    private readonly ILogger<UpdateReservationByIdCommandHandler> _logger = logger ?? throw new ArgumentNullException(nameof(logger));
     private readonly IMapper _mapper = mapper ?? throw new ArgumentNullException(nameof(mapper));
 
     public async Task<Result> Handle(UpdateReservationByIdCommand request, CancellationToken cancellationToken)

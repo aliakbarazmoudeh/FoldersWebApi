@@ -2,10 +2,10 @@ using Microsoft.Extensions.Logging;
 
 namespace AbanPay.Application.Reservation.Commands.DeleteReservationById;
 
-public class DeleteReservationByIdCommandHandler(IApplicationDbContext context, ILogger logger) : IRequestHandler<DeleteReservationByIdCommand, Result>
+public class DeleteReservationByIdCommandHandler(IApplicationDbContext context, ILogger<DeleteReservationByIdCommandHandler> logger) : IRequestHandler<DeleteReservationByIdCommand, Result>
 {
     private readonly IApplicationDbContext _context = context ?? throw new ArgumentNullException(nameof(context));
-    private readonly ILogger _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+    private readonly ILogger<DeleteReservationByIdCommandHandler> _logger = logger ?? throw new ArgumentNullException(nameof(logger));
 
     public async Task<Result> Handle(DeleteReservationByIdCommand request, CancellationToken cancellationToken)
     {
