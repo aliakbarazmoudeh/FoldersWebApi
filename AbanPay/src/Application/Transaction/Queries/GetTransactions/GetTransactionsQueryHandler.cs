@@ -18,6 +18,7 @@ public class GetTransactionsQueryHandler(IApplicationDbContext context, IMapper 
             .Take(request.PageSize)
             .Include(x => x.Stock)
             .Include(x => x.Account)
+            .Include(transaction => transaction.RelatedTransaction)
             .OrderByDescending(p => p.CreatedAt)
             .ToListAsync(cancellationToken);
 

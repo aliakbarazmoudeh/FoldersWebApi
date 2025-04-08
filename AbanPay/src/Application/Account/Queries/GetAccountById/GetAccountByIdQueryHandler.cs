@@ -1,4 +1,5 @@
 using AbanPay.Application.Common.DTOs.Account;
+using AbanPay.Application.Common.DTOs.Base;
 
 namespace AbanPay.Application.Account.Queries.GetAccountById;
 
@@ -10,7 +11,10 @@ public class GetAccountByIdQueryHandler(IApplicationDbContext context,IMapper ma
 
     public async Task<Result<AccountIncludeProfileDto>> Handle(GetAccountByIdQuery request, CancellationToken cancellationToken)
     {
-        PanelAccount? account = await _context.PanelAccounts.FirstOrDefaultAsync(x => x.Id == request.AccountId, cancellationToken);
+        PanelAccount? account = await _context.PanelAccounts
+            .Include(account=>account.PanelProfile)
+            .Include(account=>account.PanelTelegramuser)
+            .FirstOrDefaultAsync(x => x.Id == request.AccountId, cancellationToken);
         
         if (account is null) return Result<AccountIncludeProfileDto>.Failure(["no account found with this id"],ResultErrorType.NotFound);
         

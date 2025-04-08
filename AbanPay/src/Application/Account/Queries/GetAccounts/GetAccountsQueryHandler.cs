@@ -11,9 +11,11 @@ public class GetAccountsQueryHandler(IApplicationDbContext context)
         int totalAccountNumber = await _context.PanelAccounts.CountAsync(cancellationToken);
 
         List<PanelAccount> accounts = await _context.PanelAccounts
+            .OrderByDescending(x => x.CreatedAt)
             .Skip((request.PageNumber - 1) * request.PageSize)
             .Take(request.PageSize)
-            .OrderByDescending(x => x.CreatedAt)
+            .Include(account => account.PanelProfile)
+            .Include(account=>account.PanelTelegramuser)
             .ToListAsync(cancellationToken);
         
         PaginatedList<PanelAccount> paginatedAccountList =
