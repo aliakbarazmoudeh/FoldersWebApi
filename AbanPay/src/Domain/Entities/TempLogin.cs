@@ -1,24 +1,18 @@
-using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
+﻿using System;
+using System.Collections.Generic;
 
-namespace AbanPay.Domain.Entities
+namespace AbanPay.Domain.Entities;
+
+public partial class TempLogin
 {
-    [Table("temp_login")] // Specifies the exact table name in the database
-    public partial class TempLogin
+    public int Id { get; set; }
+
+    public string Username { get; set; } = null!;
+
+    public string Password { get; set; } = null!;
+
+    public bool CheckPassword(string requestPassword)
     {
-        [Key] // Marks this as the primary key
-        [DatabaseGenerated(DatabaseGeneratedOption.Identity)] // Specifies auto-increment
-        public int Id { get; set; }
-
-        [StringLength(255)] // Sets maximum length
-        public required string Username { get; set; }
-
-        [StringLength(255)] // Sets maximum length
-        public required string Password { get; set; }
-
-        public bool CheckPassword(string password)
-        {
-            return Password == password;    
-        }
-    }
+        return Password == requestPassword;
+    }   
 }

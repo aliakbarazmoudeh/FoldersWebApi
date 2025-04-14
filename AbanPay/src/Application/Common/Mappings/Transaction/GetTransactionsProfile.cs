@@ -9,7 +9,7 @@ public class GetTransactionsProfile : Profile
 {
     public GetTransactionsProfile()
     {
-        CreateMap<PanelProduct, ProductBaseDto>();
+        CreateMap<PanelStock, StockBaseDto>();
         CreateMap<PanelAccount, AccountIncludeProfileDto>();
         CreateMap<PanelTransaction, GetTransactionsQueryDto>()
             .ForMember(dest => dest.FullName,

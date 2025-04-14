@@ -45,3 +45,5 @@ app.Run();
 
 // TODO: you have added todo model and related files in other layers,
 //  dont forget to clean up the messed up.
+
+// Todo: item(order), type(transaction, cash), method(payment)

@@ -1,4 +1,7 @@
-﻿namespace AbanPay.Domain.Entities;
+﻿using System;
+using System.Collections.Generic;
+
+namespace AbanPay.Domain.Entities;
 
 public partial class PanelPayment
 {
@@ -8,15 +11,15 @@ public partial class PanelPayment
 
     public string Method { get; set; } = null!;
 
+    public short Status { get; set; }
+
     public DateTime CreatedAt { get; set; }
+
+    public DateTime UpdatedAt { get; set; }
 
     public int AccountId { get; set; }
 
     public int? RelatedPaymentId { get; set; }
-
-    public DateTime UpdatedAt { get; set; }
-
-    public short Status { get; set; }
 
     public virtual PanelAccount Account { get; set; } = null!;
 

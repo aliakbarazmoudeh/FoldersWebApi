@@ -1,15 +1,31 @@
+using AbanPay.Application.Common.DTOs.Transaction;
+
 namespace AbanPay.Application.Transaction.Queries.GetTransactionByAccountId;
 
-public class GetTransactionByAccountIdQueryHandler(IApplicationDbContext context)
-    : IRequestHandler<GetTransactionByAccountIdQuery, PaginatedList<PanelTransaction>>
+public class GetTransactionByAccountIdQueryHandler(IApplicationDbContext context, IMapper mapper)
+    : IRequestHandler<GetTransactionByAccountIdQuery, PaginatedList<GetTransactionByAccountIdDto>>
 {
     private readonly IApplicationDbContext _context = context ?? throw new ArgumentNullException(nameof(context));
+    private readonly IMapper _mapper = mapper ?? throw new ArgumentNullException(nameof(mapper));
 
-    public async Task<PaginatedList<PanelTransaction>> Handle(GetTransactionByAccountIdQuery request,
+    public async Task<PaginatedList<GetTransactionByAccountIdDto>> Handle(GetTransactionByAccountIdQuery request,
         CancellationToken cancellationToken)
     {
-        return await _context.PanelTransactions
+        
+        List<PanelTransaction> accountTransactions = await _context.PanelTransactions
+            .OrderByDescending(t => t.CreatedAt)
+            .Include(t => t.Stock)
+            .Include(t => t.Account)
             .Where(p => p.AccountId == request.AccountId)
-            .PaginatedListAsync(request.PageNumber, request.PageSize);
+            .ToListAsync(cancellationToken);
+
+        int accountTransactionCounts = accountTransactions.Count;
+        
+        List<GetTransactionByAccountIdDto> mappedAccountTransaction =
+            _mapper.Map<List<GetTransactionByAccountIdDto>>(accountTransactions);
+
+        return 
+            new PaginatedList<GetTransactionByAccountIdDto>
+                (mappedAccountTransaction, accountTransactionCounts, request.PageNumber, request.PageSize);
     }
 }

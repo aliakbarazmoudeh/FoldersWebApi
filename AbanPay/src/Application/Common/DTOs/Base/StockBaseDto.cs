@@ -1,9 +1,7 @@
-﻿namespace AbanPay.Domain.Entities;
+namespace AbanPay.Application.Common.DTOs.Base;
 
-public partial class PanelProduct
+public class StockBaseDto 
 {
-    public int Id { get; set; }
-
     public string Iso { get; set; } = null!;
 
     public string? Name { get; set; }
@@ -23,10 +21,4 @@ public partial class PanelProduct
     public int? SortOrder { get; set; }
 
     public short Type { get; set; }
-
-    public ICollection<PanelOrder>? PanelOrders { get; set; } = new List<PanelOrder>();
-
-    public ICollection<PanelTransaction>? PanelTransactions { get; set; } = new List<PanelTransaction>();
-
-    public ICollection<PanelWallet>? PanelWallets { get; set; } = new List<PanelWallet>();
 }

@@ -8,4 +8,7 @@ public enum ResultErrorType
     Unauthorized,    // Authentication/authorization failure
     InternalServer,
     GeneralError     // Catch-all for unspecified errors
+    ,
+    DatabaseError,
+    OperationCanceled
 }

@@ -12,7 +12,7 @@ public class GetOrdersByAccountIdProfile : Profile
         CreateMap<PanelProfile, ProfileBaseDto>();
         CreateMap<PanelTelegramuser, TelegramUserBaseDto>();
         CreateMap<PanelAccount, AccountIncludeProfileDto>();
-        CreateMap<PanelProduct, ProductBaseDto>();
+        CreateMap<PanelStock, StockBaseDto>();
 
         CreateMap<PanelOrder, GetOrdersDto>()
             .ForMember(dest => dest.FullName,

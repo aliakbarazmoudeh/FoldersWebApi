@@ -1,4 +1,7 @@
-﻿namespace AbanPay.Domain.Entities;
+﻿using System;
+using System.Collections.Generic;
+
+namespace AbanPay.Domain.Entities;
 
 public partial class PanelTransaction
 {
@@ -6,15 +9,13 @@ public partial class PanelTransaction
 
     public decimal Amount { get; set; }
 
-    public string Type { get; set; } = null!;
-
     public decimal WebFee { get; set; }
 
     public short Status { get; set; }
 
     public string Comment { get; set; } = null!;
 
-    public short MsgId { get; set; }
+    public short PvMsgId { get; set; }
 
     public DateTime CreatedAt { get; set; }
 
@@ -22,9 +23,15 @@ public partial class PanelTransaction
 
     public int AccountId { get; set; }
 
-    public int ProductId { get; set; }
+    public int StockId { get; set; }
 
     public int? RelatedTransactionId { get; set; }
+
+    public short GpMsgId { get; set; }
+
+    public bool? Flow { get; set; }
+
+    public int? StockSnappshotId { get; set; }
 
     public virtual PanelAccount Account { get; set; } = null!;
 
@@ -32,7 +39,19 @@ public partial class PanelTransaction
 
     public virtual PanelSurvey? PanelSurvey { get; set; }
 
-    public virtual PanelProduct Product { get; set; } = null!;
+    public virtual PanelTransactionbank? PanelTransactionbank { get; set; }
+
+    public virtual PanelTransactioncash? PanelTransactioncash { get; set; }
+
+    public virtual PanelTransactiongateway? PanelTransactiongateway { get; set; }
+
+    public virtual PanelTransactionheader? PanelTransactionheaderPayeeTransaction { get; set; }
+
+    public virtual PanelTransactionheader? PanelTransactionheaderPayerTransaction { get; set; }
 
     public virtual PanelTransaction? RelatedTransaction { get; set; }
+
+    public virtual PanelStock Stock { get; set; } = null!;
+
+    public virtual PanelStocksnappshot? StockSnappshot { get; set; }
 }

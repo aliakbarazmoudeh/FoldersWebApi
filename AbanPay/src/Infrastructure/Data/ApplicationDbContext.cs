@@ -1,16 +1,22 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using System;
+using System.Collections.Generic;
 using AbanPay.Application.Common.Interfaces;
 using AbanPay.Domain.Entities;
-using AbanPay.Domain.Events;
-using MediatR;
+using Microsoft.EntityFrameworkCore;
+using Pomelo.EntityFrameworkCore.MySql.Scaffolding.Internal;
 
 namespace AbanPay.Infrastructure.Data;
 
-public partial class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options, IPublisher publisher)
-    : DbContext(options), IApplicationDbContext
+public partial class ApplicationDbContext : DbContext , IApplicationDbContext
 {
-    private readonly IPublisher _publisher = publisher;
+    public ApplicationDbContext()
+    {
+    }
 
+    public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
+        : base(options)
+    {
+    }
 
     public virtual DbSet<AuthGroup> AuthGroups { get; set; }
 
@@ -34,9 +40,23 @@ public partial class ApplicationDbContext(DbContextOptions<ApplicationDbContext>
 
     public virtual DbSet<PanelAccount> PanelAccounts { get; set; }
 
+    public virtual DbSet<PanelAssignedorder> PanelAssignedorders { get; set; }
+
     public virtual DbSet<PanelBank> PanelBanks { get; set; }
 
+    public virtual DbSet<PanelCustomuser> PanelCustomusers { get; set; }
+
+    public virtual DbSet<PanelCustomuserGroup> PanelCustomuserGroups { get; set; }
+
+    public virtual DbSet<PanelCustomuserUserPermission> PanelCustomuserUserPermissions { get; set; }
+
     public virtual DbSet<PanelFeestructure> PanelFeestructures { get; set; }
+
+    public virtual DbSet<PanelInventory> PanelInventories { get; set; }
+
+    public virtual DbSet<PanelOffdate> PanelOffdates { get; set; }
+
+    public virtual DbSet<PanelOfflist> PanelOfflists { get; set; }
 
     public virtual DbSet<PanelOrder> PanelOrders { get; set; }
 
@@ -50,13 +70,17 @@ public partial class ApplicationDbContext(DbContextOptions<ApplicationDbContext>
 
     public virtual DbSet<PanelPaymentgateway> PanelPaymentgateways { get; set; }
 
-    public virtual DbSet<PanelProduct> PanelProducts { get; set; }
-
     public virtual DbSet<PanelProfile> PanelProfiles { get; set; }
 
     public virtual DbSet<PanelReadycommand> PanelReadycommands { get; set; }
 
     public virtual DbSet<PanelReservation> PanelReservations { get; set; }
+
+    public virtual DbSet<PanelReservationsession> PanelReservationsessions { get; set; }
+
+    public virtual DbSet<PanelStock> PanelStocks { get; set; }
+
+    public virtual DbSet<PanelStocksnappshot> PanelStocksnappshots { get; set; }
 
     public virtual DbSet<PanelSurvey> PanelSurveys { get; set; }
 
@@ -70,11 +94,19 @@ public partial class ApplicationDbContext(DbContextOptions<ApplicationDbContext>
 
     public virtual DbSet<PanelTransaction> PanelTransactions { get; set; }
 
+    public virtual DbSet<PanelTransactionbank> PanelTransactionbanks { get; set; }
+
+    public virtual DbSet<PanelTransactioncash> PanelTransactioncashes { get; set; }
+
+    public virtual DbSet<PanelTransactiongateway> PanelTransactiongateways { get; set; }
+
+    public virtual DbSet<PanelTransactionheader> PanelTransactionheaders { get; set; }
+
     public virtual DbSet<PanelWallet> PanelWallets { get; set; }
 
     public virtual DbSet<TempLogin> TempLogins { get; set; }
 
-    // protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder){}
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -108,8 +140,7 @@ public partial class ApplicationDbContext(DbContextOptions<ApplicationDbContext>
 
             entity.HasIndex(e => e.PermissionId, "auth_group_permissio_permission_id_84c5c92e_fk_auth_perm");
 
-            entity.HasIndex(e => new { e.GroupId, e.PermissionId },
-                "auth_group_permissions_group_id_permission_id_0cd325b0_uniq").IsUnique();
+            entity.HasIndex(e => new { e.GroupId, e.PermissionId }, "auth_group_permissions_group_id_permission_id_0cd325b0_uniq").IsUnique();
 
             entity.Property(e => e.Id).HasColumnName("id");
             entity.Property(e => e.GroupId).HasColumnName("group_id");
@@ -134,8 +165,7 @@ public partial class ApplicationDbContext(DbContextOptions<ApplicationDbContext>
                 .ToTable("auth_permission")
                 .UseCollation("utf8mb4_general_ci");
 
-            entity.HasIndex(e => new { e.ContentTypeId, e.Codename },
-                "auth_permission_content_type_id_codename_01ab375a_uniq").IsUnique();
+            entity.HasIndex(e => new { e.ContentTypeId, e.Codename }, "auth_permission_content_type_id_codename_01ab375a_uniq").IsUnique();
 
             entity.Property(e => e.Id).HasColumnName("id");
             entity.Property(e => e.Codename)
@@ -199,8 +229,7 @@ public partial class ApplicationDbContext(DbContextOptions<ApplicationDbContext>
 
             entity.HasIndex(e => e.GroupId, "auth_user_groups_group_id_97559544_fk_auth_group_id");
 
-            entity.HasIndex(e => new { e.UserId, e.GroupId }, "auth_user_groups_user_id_group_id_94350c0c_uniq")
-                .IsUnique();
+            entity.HasIndex(e => new { e.UserId, e.GroupId }, "auth_user_groups_user_id_group_id_94350c0c_uniq").IsUnique();
 
             entity.Property(e => e.Id).HasColumnName("id");
             entity.Property(e => e.GroupId).HasColumnName("group_id");
@@ -227,8 +256,7 @@ public partial class ApplicationDbContext(DbContextOptions<ApplicationDbContext>
 
             entity.HasIndex(e => e.PermissionId, "auth_user_user_permi_permission_id_1fbb5f2c_fk_auth_perm");
 
-            entity.HasIndex(e => new { e.UserId, e.PermissionId },
-                "auth_user_user_permissions_user_id_permission_id_14a6b632_uniq").IsUnique();
+            entity.HasIndex(e => new { e.UserId, e.PermissionId }, "auth_user_user_permissions_user_id_permission_id_14a6b632_uniq").IsUnique();
 
             entity.Property(e => e.Id).HasColumnName("id");
             entity.Property(e => e.PermissionId).HasColumnName("permission_id");
@@ -288,8 +316,7 @@ public partial class ApplicationDbContext(DbContextOptions<ApplicationDbContext>
                 .ToTable("django_content_type")
                 .UseCollation("utf8mb4_general_ci");
 
-            entity.HasIndex(e => new { e.AppLabel, e.Model }, "django_content_type_app_label_model_76bd3d3b_uniq")
-                .IsUnique();
+            entity.HasIndex(e => new { e.AppLabel, e.Model }, "django_content_type_app_label_model_76bd3d3b_uniq").IsUnique();
 
             entity.Property(e => e.Id).HasColumnName("id");
             entity.Property(e => e.AppLabel)
@@ -349,16 +376,68 @@ public partial class ApplicationDbContext(DbContextOptions<ApplicationDbContext>
 
             entity.HasIndex(e => e.Code, "code").IsUnique();
 
+            entity.HasIndex(e => e.ReferredById, "panel_account_referred_by_id_f355cdbd");
+
             entity.Property(e => e.Id).HasColumnName("id");
             entity.Property(e => e.Ban).HasColumnName("ban");
             entity.Property(e => e.Code).HasColumnName("code");
             entity.Property(e => e.CreatedAt)
                 .HasMaxLength(6)
                 .HasColumnName("created_at");
+            entity.Property(e => e.HasProfile).HasColumnName("has_profile");
+            entity.Property(e => e.Name)
+                .HasMaxLength(150)
+                .HasColumnName("name");
             entity.Property(e => e.Rank).HasColumnName("rank");
+            entity.Property(e => e.ReferredById).HasColumnName("referred_by_id");
             entity.Property(e => e.UpdatedAt)
                 .HasMaxLength(6)
                 .HasColumnName("updated_at");
+
+            entity.HasOne(d => d.ReferredBy).WithMany(p => p.InverseReferredBy)
+                .HasForeignKey(d => d.ReferredById)
+                .HasConstraintName("panel_account_referred_by_id_f355cdbd_fk_panel_account_id");
+        });
+
+        modelBuilder.Entity<PanelAssignedorder>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PRIMARY");
+
+            entity
+                .ToTable("panel_assignedorder")
+                .UseCollation("utf8mb4_general_ci");
+
+            entity.HasIndex(e => e.AccountId, "panel_assignedorder_account_id_1b674e24_fk_panel_account_id");
+
+            entity.HasIndex(e => e.OrderId, "panel_assignedorder_order_id_1d8ca318_uniq").IsUnique();
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.AccountId).HasColumnName("account_id");
+            entity.Property(e => e.CreatedAt)
+                .HasMaxLength(6)
+                .HasColumnName("created_at");
+            entity.Property(e => e.Fee)
+                .HasPrecision(25, 6)
+                .HasColumnName("fee");
+            entity.Property(e => e.OrderId).HasColumnName("order_id");
+            entity.Property(e => e.Price).HasColumnName("price");
+            entity.Property(e => e.RialRate).HasColumnName("rial_rate");
+            entity.Property(e => e.UpdatedAt)
+                .HasMaxLength(6)
+                .HasColumnName("updated_at");
+            entity.Property(e => e.UsdRate)
+                .HasPrecision(25, 6)
+                .HasColumnName("usd_rate");
+
+            entity.HasOne(d => d.Account).WithMany(p => p.PanelAssignedorders)
+                .HasForeignKey(d => d.AccountId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("panel_assignedorder_account_id_1b674e24_fk_panel_account_id");
+
+            entity.HasOne(d => d.Order).WithOne(p => p.PanelAssignedorder)
+                .HasForeignKey<PanelAssignedorder>(d => d.OrderId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("panel_assignedorder_order_id_1d8ca318_fk_panel_order_id");
         });
 
         modelBuilder.Entity<PanelBank>(entity =>
@@ -388,11 +467,128 @@ public partial class ApplicationDbContext(DbContextOptions<ApplicationDbContext>
                 .HasColumnName("shaba");
         });
 
+        modelBuilder.Entity<PanelCustomuser>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PRIMARY");
+
+            entity
+                .ToTable("panel_customuser")
+                .UseCollation("utf8mb4_general_ci");
+
+            entity.HasIndex(e => e.AccountId, "account_id").IsUnique();
+
+            entity.HasIndex(e => e.ReferredById, "panel_customuser_referred_by_id_572f2cff_fk_panel_customuser_id");
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.AccountId).HasColumnName("account_id");
+            entity.Property(e => e.Ban).HasColumnName("ban");
+            entity.Property(e => e.CreatedAt)
+                .HasMaxLength(6)
+                .HasColumnName("created_at");
+            entity.Property(e => e.DateJoined)
+                .HasMaxLength(6)
+                .HasColumnName("date_joined");
+            entity.Property(e => e.Email)
+                .HasMaxLength(254)
+                .HasColumnName("email");
+            entity.Property(e => e.FirstName)
+                .HasMaxLength(150)
+                .HasColumnName("first_name");
+            entity.Property(e => e.HasProfile).HasColumnName("has_profile");
+            entity.Property(e => e.IsActive).HasColumnName("is_active");
+            entity.Property(e => e.IsStaff).HasColumnName("is_staff");
+            entity.Property(e => e.IsSuperuser).HasColumnName("is_superuser");
+            entity.Property(e => e.LastLogin)
+                .HasMaxLength(6)
+                .HasColumnName("last_login");
+            entity.Property(e => e.LastName)
+                .HasMaxLength(150)
+                .HasColumnName("last_name");
+            entity.Property(e => e.Name)
+                .HasMaxLength(150)
+                .HasColumnName("name");
+            entity.Property(e => e.Password)
+                .HasMaxLength(128)
+                .HasColumnName("password");
+            entity.Property(e => e.ProfilePicture)
+                .HasMaxLength(100)
+                .HasColumnName("profile_picture");
+            entity.Property(e => e.Rank).HasColumnName("rank");
+            entity.Property(e => e.ReferredById).HasColumnName("referred_by_id");
+            entity.Property(e => e.UpdatedAt)
+                .HasMaxLength(6)
+                .HasColumnName("updated_at");
+
+            entity.HasOne(d => d.Account).WithOne(p => p.PanelCustomuser)
+                .HasForeignKey<PanelCustomuser>(d => d.AccountId)
+                .HasConstraintName("panel_customuser_account_id_c981fedc_fk_panel_account_id");
+
+            entity.HasOne(d => d.ReferredBy).WithMany(p => p.InverseReferredBy)
+                .HasForeignKey(d => d.ReferredById)
+                .HasConstraintName("panel_customuser_referred_by_id_572f2cff_fk_panel_customuser_id");
+        });
+
+        modelBuilder.Entity<PanelCustomuserGroup>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PRIMARY");
+
+            entity
+                .ToTable("panel_customuser_groups")
+                .UseCollation("utf8mb4_general_ci");
+
+            entity.HasIndex(e => new { e.CustomuserId, e.GroupId }, "panel_customuser_groups_customuser_id_group_id_1c127921_uniq").IsUnique();
+
+            entity.HasIndex(e => e.GroupId, "panel_customuser_groups_group_id_6ae52049_fk_auth_group_id");
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.CustomuserId).HasColumnName("customuser_id");
+            entity.Property(e => e.GroupId).HasColumnName("group_id");
+
+            entity.HasOne(d => d.Customuser).WithMany(p => p.PanelCustomuserGroups)
+                .HasForeignKey(d => d.CustomuserId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("panel_customuser_gro_customuser_id_3fd92792_fk_panel_cus");
+
+            entity.HasOne(d => d.Group).WithMany(p => p.PanelCustomuserGroups)
+                .HasForeignKey(d => d.GroupId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("panel_customuser_groups_group_id_6ae52049_fk_auth_group_id");
+        });
+
+        modelBuilder.Entity<PanelCustomuserUserPermission>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PRIMARY");
+
+            entity
+                .ToTable("panel_customuser_user_permissions")
+                .UseCollation("utf8mb4_general_ci");
+
+            entity.HasIndex(e => e.PermissionId, "panel_customuser_use_permission_id_c3f85e3b_fk_auth_perm");
+
+            entity.HasIndex(e => new { e.CustomuserId, e.PermissionId }, "panel_customuser_user_pe_customuser_id_permission_7f67b1c7_uniq").IsUnique();
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.CustomuserId).HasColumnName("customuser_id");
+            entity.Property(e => e.PermissionId).HasColumnName("permission_id");
+
+            entity.HasOne(d => d.Customuser).WithMany(p => p.PanelCustomuserUserPermissions)
+                .HasForeignKey(d => d.CustomuserId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("panel_customuser_use_customuser_id_7222d49a_fk_panel_cus");
+
+            entity.HasOne(d => d.Permission).WithMany(p => p.PanelCustomuserUserPermissions)
+                .HasForeignKey(d => d.PermissionId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("panel_customuser_use_permission_id_c3f85e3b_fk_auth_perm");
+        });
+
         modelBuilder.Entity<PanelFeestructure>(entity =>
         {
             entity.HasKey(e => e.Id).HasName("PRIMARY");
 
-            entity.ToTable("panel_feestructure");
+            entity
+                .ToTable("panel_feestructure")
+                .UseCollation("utf8mb4_general_ci");
 
             entity.Property(e => e.Id).HasColumnName("id");
             entity.Property(e => e.CreatedAt)
@@ -408,6 +604,82 @@ public partial class ApplicationDbContext(DbContextOptions<ApplicationDbContext>
                 .HasColumnName("threshold");
         });
 
+        modelBuilder.Entity<PanelInventory>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PRIMARY");
+
+            entity
+                .ToTable("panel_inventory")
+                .UseCollation("utf8mb4_general_ci");
+
+            entity.HasIndex(e => e.AccountId, "account_id").IsUnique();
+
+            entity.HasIndex(e => e.Code, "code").IsUnique();
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.AccountId).HasColumnName("account_id");
+            entity.Property(e => e.Code).HasColumnName("code");
+            entity.Property(e => e.CreatedAt)
+                .HasMaxLength(6)
+                .HasColumnName("created_at");
+            entity.Property(e => e.UpdatedAt)
+                .HasMaxLength(6)
+                .HasColumnName("updated_at");
+
+            entity.HasOne(d => d.Account).WithOne(p => p.PanelInventory)
+                .HasForeignKey<PanelInventory>(d => d.AccountId)
+                .HasConstraintName("panel_wise_account_id_2a2b8b8f_fk_panel_account_id");
+        });
+
+        modelBuilder.Entity<PanelOffdate>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PRIMARY");
+
+            entity
+                .ToTable("panel_offdate")
+                .UseCollation("utf8mb4_general_ci");
+
+            entity.HasIndex(e => e.SessionId, "session_id").IsUnique();
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.Date).HasColumnName("date");
+            entity.Property(e => e.SessionId).HasColumnName("session_id");
+
+            entity.HasOne(d => d.Session).WithOne(p => p.PanelOffdate)
+                .HasForeignKey<PanelOffdate>(d => d.SessionId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("panel_offdate_session_id_77ab0830_fk_panel_reservationsession_id");
+        });
+
+        modelBuilder.Entity<PanelOfflist>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PRIMARY");
+
+            entity
+                .ToTable("panel_offlist")
+                .UseCollation("utf8mb4_general_ci");
+
+            entity.HasIndex(e => e.Code, "code").IsUnique();
+
+            entity.HasIndex(e => e.AccountId, "panel_offlist_account_id_9a470d60_fk_panel_account_id");
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.AccountId).HasColumnName("account_id");
+            entity.Property(e => e.Code)
+                .HasMaxLength(10)
+                .HasColumnName("code");
+            entity.Property(e => e.ExpiredAt)
+                .HasMaxLength(6)
+                .HasColumnName("expired_at");
+            entity.Property(e => e.IsActive).HasColumnName("is_active");
+            entity.Property(e => e.OffType).HasColumnName("off_type");
+
+            entity.HasOne(d => d.Account).WithMany(p => p.PanelOfflists)
+                .HasForeignKey(d => d.AccountId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("panel_offlist_account_id_9a470d60_fk_panel_account_id");
+        });
+
         modelBuilder.Entity<PanelOrder>(entity =>
         {
             entity.HasKey(e => e.Id).HasName("PRIMARY");
@@ -418,10 +690,13 @@ public partial class ApplicationDbContext(DbContextOptions<ApplicationDbContext>
 
             entity.HasIndex(e => e.AccountId, "panel_order_account_id_3d84fac8_fk_panel_account_id");
 
-            entity.HasIndex(e => e.ProductId, "panel_order_product_id_6a18a101_fk_panel_product_id");
+            entity.HasIndex(e => e.StockId, "panel_order_stock_id_c323dd3e_fk_panel_stock_id");
+
+            entity.HasIndex(e => e.StockSnappshotId, "stock_snappshot_id").IsUnique();
 
             entity.Property(e => e.Id).HasColumnName("id");
             entity.Property(e => e.AccountId).HasColumnName("account_id");
+            entity.Property(e => e.Action).HasColumnName("action");
             entity.Property(e => e.Amount)
                 .HasPrecision(25, 6)
                 .HasColumnName("amount");
@@ -435,16 +710,17 @@ public partial class ApplicationDbContext(DbContextOptions<ApplicationDbContext>
             entity.Property(e => e.Fee)
                 .HasPrecision(25, 6)
                 .HasColumnName("fee");
+            entity.Property(e => e.GpMsgId).HasColumnName("gp_msg_id");
             entity.Property(e => e.Item)
                 .HasMaxLength(2)
                 .HasColumnName("item");
             entity.Property(e => e.Lock).HasColumnName("lock");
-            entity.Property(e => e.MsgId).HasColumnName("msg_id");
             entity.Property(e => e.Price).HasColumnName("price");
-            entity.Property(e => e.ProductId).HasColumnName("product_id");
+            entity.Property(e => e.PvMsgId).HasColumnName("pv_msg_id");
             entity.Property(e => e.RialRate).HasColumnName("rial_rate");
             entity.Property(e => e.Status).HasColumnName("status");
-            entity.Property(e => e.Type).HasColumnName("_type");
+            entity.Property(e => e.StockId).HasColumnName("stock_id");
+            entity.Property(e => e.StockSnappshotId).HasColumnName("stock_snappshot_id");
             entity.Property(e => e.UpdatedAt)
                 .HasMaxLength(6)
                 .HasColumnName("updated_at");
@@ -457,10 +733,14 @@ public partial class ApplicationDbContext(DbContextOptions<ApplicationDbContext>
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("panel_order_account_id_3d84fac8_fk_panel_account_id");
 
-            entity.HasOne(d => d.Product).WithMany(p => p.PanelOrders)
-                .HasForeignKey(d => d.ProductId)
+            entity.HasOne(d => d.Stock).WithMany(p => p.PanelOrders)
+                .HasForeignKey(d => d.StockId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("panel_order_product_id_6a18a101_fk_panel_product_id");
+                .HasConstraintName("panel_order_stock_id_c323dd3e_fk_panel_stock_id");
+
+            entity.HasOne(d => d.StockSnappshot).WithOne(p => p.PanelOrder)
+                .HasForeignKey<PanelOrder>(d => d.StockSnappshotId)
+                .HasConstraintName("panel_order_stock_snappshot_id_01589381_fk_panel_sto");
         });
 
         modelBuilder.Entity<PanelPayment>(entity =>
@@ -471,7 +751,7 @@ public partial class ApplicationDbContext(DbContextOptions<ApplicationDbContext>
                 .ToTable("panel_payment")
                 .UseCollation("utf8mb4_general_ci");
 
-            entity.HasIndex(e => e.AccountId, "panel_payment_account_id_0a5b37a9");
+            entity.HasIndex(e => e.AccountId, "panel_payment_account_id_0a5b37a9_fk_panel_account_id");
 
             entity.HasIndex(e => e.RelatedPaymentId, "related_payment_id").IsUnique();
 
@@ -497,7 +777,7 @@ public partial class ApplicationDbContext(DbContextOptions<ApplicationDbContext>
 
             entity.HasOne(d => d.RelatedPayment).WithOne(p => p.InverseRelatedPayment)
                 .HasForeignKey<PanelPayment>(d => d.RelatedPaymentId)
-                .HasConstraintName("panel_payment_related_payment_id_3f6ad867_fk");
+                .HasConstraintName("panel_payment_related_payment_id_3f6ad867_fk_panel_payment_id");
         });
 
         modelBuilder.Entity<PanelPaymentbank>(entity =>
@@ -591,41 +871,6 @@ public partial class ApplicationDbContext(DbContextOptions<ApplicationDbContext>
                 .HasConstraintName("panel_paymentgateway_payment_id_24c16ea7_fk");
         });
 
-        modelBuilder.Entity<PanelProduct>(entity =>
-        {
-            entity.HasKey(e => e.Id).HasName("PRIMARY");
-
-            entity
-                .ToTable("panel_product")
-                .UseCollation("utf8mb4_general_ci");
-
-            entity.HasIndex(e => e.Iso, "iso").IsUnique();
-
-            entity.HasIndex(e => e.SortOrder, "sort_order").IsUnique();
-
-            entity.Property(e => e.Id).HasColumnName("id");
-            entity.Property(e => e.ConvertToUsd).HasColumnName("convert_to_usd");
-            entity.Property(e => e.CreatedAt)
-                .HasMaxLength(6)
-                .HasColumnName("created_at");
-            entity.Property(e => e.Iso)
-                .HasMaxLength(4)
-                .HasColumnName("iso");
-            entity.Property(e => e.Limit).HasColumnName("limit");
-            entity.Property(e => e.Name)
-                .HasMaxLength(50)
-                .HasColumnName("name");
-            entity.Property(e => e.RialRate).HasColumnName("rial_rate");
-            entity.Property(e => e.SortOrder).HasColumnName("sort_order");
-            entity.Property(e => e.Type).HasColumnName("_type");
-            entity.Property(e => e.UpdatedAt)
-                .HasMaxLength(6)
-                .HasColumnName("updated_at");
-            entity.Property(e => e.UsdRate)
-                .HasPrecision(25, 6)
-                .HasColumnName("usd_rate");
-        });
-
         modelBuilder.Entity<PanelProfile>(entity =>
         {
             entity.HasKey(e => e.Id).HasName("PRIMARY");
@@ -693,33 +938,114 @@ public partial class ApplicationDbContext(DbContextOptions<ApplicationDbContext>
         {
             entity.HasKey(e => e.Id).HasName("PRIMARY");
 
-            entity.ToTable("panel_reservation");
+            entity
+                .ToTable("panel_reservation")
+                .UseCollation("utf8mb4_general_ci");
+
+            entity.HasIndex(e => e.OrderId, "order_id").IsUnique();
 
             entity.HasIndex(e => e.AccountId, "panel_reservation_account_id_5a81ce0c_fk_panel_account_id");
 
-            entity.HasIndex(e => new { e.Date, e.Time }, "panel_reservation_date_time_7c4ecc81_uniq").IsUnique();
-
             entity.Property(e => e.Id).HasColumnName("id");
             entity.Property(e => e.AccountId).HasColumnName("account_id");
-            entity.Property(e => e.ApprovedAt)
-                .HasMaxLength(6)
-                .HasColumnName("approved_at");
             entity.Property(e => e.CreatedAt)
                 .HasMaxLength(6)
                 .HasColumnName("created_at");
             entity.Property(e => e.Date).HasColumnName("date");
-            entity.Property(e => e.Duration).HasColumnName("duration");
-            entity.Property(e => e.Status)
-                .HasMaxLength(10)
-                .HasColumnName("status");
-            entity.Property(e => e.Time)
-                .HasMaxLength(6)
-                .HasColumnName("time");
+            entity.Property(e => e.OrderId).HasColumnName("order_id");
+            entity.Property(e => e.Status).HasColumnName("status");
 
             entity.HasOne(d => d.Account).WithMany(p => p.PanelReservations)
                 .HasForeignKey(d => d.AccountId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("panel_reservation_account_id_5a81ce0c_fk_panel_account_id");
+
+            entity.HasOne(d => d.Order).WithOne(p => p.PanelReservation)
+                .HasForeignKey<PanelReservation>(d => d.OrderId)
+                .HasConstraintName("panel_reservation_order_id_ba1b824c_fk_panel_order_id");
+        });
+
+        modelBuilder.Entity<PanelReservationsession>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PRIMARY");
+
+            entity
+                .ToTable("panel_reservationsession")
+                .UseCollation("utf8mb4_general_ci");
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.CreatedAt)
+                .HasMaxLength(6)
+                .HasColumnName("created_at");
+            entity.Property(e => e.EndTime)
+                .HasMaxLength(6)
+                .HasColumnName("end_time");
+            entity.Property(e => e.IsActive).HasColumnName("is_active");
+            entity.Property(e => e.StartTime)
+                .HasMaxLength(6)
+                .HasColumnName("start_time");
+        });
+
+        modelBuilder.Entity<PanelStock>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PRIMARY");
+
+            entity
+                .ToTable("panel_stock")
+                .UseCollation("utf8mb4_general_ci");
+
+            entity.HasIndex(e => e.Iso, "iso").IsUnique();
+
+            entity.HasIndex(e => e.SortOrder, "sort_order").IsUnique();
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.Category).HasColumnName("category");
+            entity.Property(e => e.ConvertToUsd).HasColumnName("convert_to_usd");
+            entity.Property(e => e.CreatedAt)
+                .HasMaxLength(6)
+                .HasColumnName("created_at");
+            entity.Property(e => e.Iso)
+                .HasMaxLength(4)
+                .HasColumnName("iso");
+            entity.Property(e => e.Limit).HasColumnName("limit");
+            entity.Property(e => e.Name)
+                .HasMaxLength(50)
+                .HasColumnName("name");
+            entity.Property(e => e.RialRate).HasColumnName("rial_rate");
+            entity.Property(e => e.SortOrder).HasColumnName("sort_order");
+            entity.Property(e => e.UpdatedAt)
+                .HasMaxLength(6)
+                .HasColumnName("updated_at");
+            entity.Property(e => e.UsdRate)
+                .HasPrecision(25, 6)
+                .HasColumnName("usd_rate");
+        });
+
+        modelBuilder.Entity<PanelStocksnappshot>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PRIMARY");
+
+            entity
+                .ToTable("panel_stocksnappshot")
+                .UseCollation("utf8mb4_general_ci");
+
+            entity.HasIndex(e => e.StockId, "panel_stocksnappshot_stock_id_422fb622_fk_panel_stock_id");
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.ConvertToUsd).HasColumnName("convert_to_usd");
+            entity.Property(e => e.CreatedAt)
+                .HasMaxLength(6)
+                .HasColumnName("created_at");
+            entity.Property(e => e.RialRate).HasColumnName("rial_rate");
+            entity.Property(e => e.StockId).HasColumnName("stock_id");
+            entity.Property(e => e.UsdRate)
+                .HasPrecision(25, 6)
+                .HasColumnName("usd_rate");
+
+            entity.HasOne(d => d.Stock).WithMany(p => p.PanelStocksnappshots)
+                .HasForeignKey(d => d.StockId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("panel_stocksnappshot_stock_id_422fb622_fk_panel_stock_id");
         });
 
         modelBuilder.Entity<PanelSurvey>(entity =>
@@ -874,10 +1200,11 @@ public partial class ApplicationDbContext(DbContextOptions<ApplicationDbContext>
 
             entity.HasIndex(e => e.AccountId, "panel_transaction_account_id_0e48b70d_fk_panel_account_id");
 
-            entity.HasIndex(e => e.ProductId, "panel_transaction_product_id_2a4035c9_fk_panel_product_id");
+            entity.HasIndex(e => e.RelatedTransactionId, "panel_transaction_related_transaction_id_26497809_uniq").IsUnique();
 
-            entity.HasIndex(e => e.RelatedTransactionId, "panel_transaction_related_transaction_id_26497809_uniq")
-                .IsUnique();
+            entity.HasIndex(e => e.StockId, "panel_transaction_stock_id_dea2a72a_fk_panel_stock_id");
+
+            entity.HasIndex(e => e.StockSnappshotId, "stock_snappshot_id").IsUnique();
 
             entity.Property(e => e.Id).HasColumnName("id");
             entity.Property(e => e.AccountId).HasColumnName("account_id");
@@ -890,13 +1217,13 @@ public partial class ApplicationDbContext(DbContextOptions<ApplicationDbContext>
             entity.Property(e => e.CreatedAt)
                 .HasMaxLength(6)
                 .HasColumnName("created_at");
-            entity.Property(e => e.MsgId).HasColumnName("msg_id");
-            entity.Property(e => e.ProductId).HasColumnName("product_id");
+            entity.Property(e => e.Flow).HasColumnName("flow");
+            entity.Property(e => e.GpMsgId).HasColumnName("gp_msg_id");
+            entity.Property(e => e.PvMsgId).HasColumnName("pv_msg_id");
             entity.Property(e => e.RelatedTransactionId).HasColumnName("related_transaction_id");
             entity.Property(e => e.Status).HasColumnName("status");
-            entity.Property(e => e.Type)
-                .HasMaxLength(2)
-                .HasColumnName("_type");
+            entity.Property(e => e.StockId).HasColumnName("stock_id");
+            entity.Property(e => e.StockSnappshotId).HasColumnName("stock_snappshot_id");
             entity.Property(e => e.UpdatedAt)
                 .HasMaxLength(6)
                 .HasColumnName("updated_at");
@@ -909,14 +1236,121 @@ public partial class ApplicationDbContext(DbContextOptions<ApplicationDbContext>
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("panel_transaction_account_id_0e48b70d_fk_panel_account_id");
 
-            entity.HasOne(d => d.Product).WithMany(p => p.PanelTransactions)
-                .HasForeignKey(d => d.ProductId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("panel_transaction_product_id_2a4035c9_fk_panel_product_id");
-
             entity.HasOne(d => d.RelatedTransaction).WithOne(p => p.InverseRelatedTransaction)
                 .HasForeignKey<PanelTransaction>(d => d.RelatedTransactionId)
                 .HasConstraintName("panel_transaction_related_transaction__26497809_fk_panel_tra");
+
+            entity.HasOne(d => d.Stock).WithMany(p => p.PanelTransactions)
+                .HasForeignKey(d => d.StockId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("panel_transaction_stock_id_dea2a72a_fk_panel_stock_id");
+
+            entity.HasOne(d => d.StockSnappshot).WithOne(p => p.PanelTransaction)
+                .HasForeignKey<PanelTransaction>(d => d.StockSnappshotId)
+                .HasConstraintName("panel_transaction_stock_snappshot_id_f47357a7_fk_panel_sto");
+        });
+
+        modelBuilder.Entity<PanelTransactionbank>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PRIMARY");
+
+            entity
+                .ToTable("panel_transactionbank")
+                .UseCollation("utf8mb4_general_ci");
+
+            entity.HasIndex(e => e.BankId, "panel_transactionbank_bank_id_a6aff3a2_fk_panel_bank_id");
+
+            entity.HasIndex(e => e.TransactionId, "transaction_id").IsUnique();
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.BankId).HasColumnName("bank_id");
+            entity.Property(e => e.TransactionId).HasColumnName("transaction_id");
+
+            entity.HasOne(d => d.Bank).WithMany(p => p.PanelTransactionbanks)
+                .HasForeignKey(d => d.BankId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("panel_transactionbank_bank_id_a6aff3a2_fk_panel_bank_id");
+
+            entity.HasOne(d => d.Transaction).WithOne(p => p.PanelTransactionbank)
+                .HasForeignKey<PanelTransactionbank>(d => d.TransactionId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("panel_transactionban_transaction_id_3a4b688b_fk_panel_tra");
+        });
+
+        modelBuilder.Entity<PanelTransactioncash>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PRIMARY");
+
+            entity
+                .ToTable("panel_transactioncash")
+                .UseCollation("utf8mb4_general_ci");
+
+            entity.HasIndex(e => e.TransactionId, "transaction_id").IsUnique();
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.AccountantApproval).HasColumnName("accountant_approval");
+            entity.Property(e => e.Receiver)
+                .HasMaxLength(10)
+                .HasColumnName("receiver");
+            entity.Property(e => e.TransactionId).HasColumnName("transaction_id");
+
+            entity.HasOne(d => d.Transaction).WithOne(p => p.PanelTransactioncash)
+                .HasForeignKey<PanelTransactioncash>(d => d.TransactionId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("panel_transactioncas_transaction_id_4a3ed35c_fk_panel_tra");
+        });
+
+        modelBuilder.Entity<PanelTransactiongateway>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PRIMARY");
+
+            entity
+                .ToTable("panel_transactiongateway")
+                .UseCollation("utf8mb4_general_ci");
+
+            entity.HasIndex(e => e.TransactionId, "transaction_id").IsUnique();
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.GatewayConfirmation).HasColumnName("gateway_confirmation");
+            entity.Property(e => e.TransactionDetails).HasColumnName("transaction_details");
+            entity.Property(e => e.TransactionId).HasColumnName("transaction_id");
+
+            entity.HasOne(d => d.Transaction).WithOne(p => p.PanelTransactiongateway)
+                .HasForeignKey<PanelTransactiongateway>(d => d.TransactionId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("panel_transactiongat_transaction_id_43ec451c_fk_panel_tra");
+        });
+
+        modelBuilder.Entity<PanelTransactionheader>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PRIMARY");
+
+            entity
+                .ToTable("panel_transactionheader")
+                .UseCollation("utf8mb4_general_ci");
+
+            entity.HasIndex(e => e.PayeeTransactionId, "payee_transaction_id").IsUnique();
+
+            entity.HasIndex(e => e.PayerTransactionId, "payer_transaction_id").IsUnique();
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.Comment)
+                .HasMaxLength(500)
+                .HasColumnName("comment");
+            entity.Property(e => e.PayeeTransactionId).HasColumnName("payee_transaction_id");
+            entity.Property(e => e.PayerTransactionId).HasColumnName("payer_transaction_id");
+            entity.Property(e => e.Status).HasColumnName("status");
+            entity.Property(e => e.Title).HasColumnName("title");
+
+            entity.HasOne(d => d.PayeeTransaction).WithOne(p => p.PanelTransactionheaderPayeeTransaction)
+                .HasForeignKey<PanelTransactionheader>(d => d.PayeeTransactionId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("panel_transactionhea_payee_transaction_id_4318d772_fk_panel_tra");
+
+            entity.HasOne(d => d.PayerTransaction).WithOne(p => p.PanelTransactionheaderPayerTransaction)
+                .HasForeignKey<PanelTransactionheader>(d => d.PayerTransactionId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("panel_transactionhea_payer_transaction_id_d4c5a353_fk_panel_tra");
         });
 
         modelBuilder.Entity<PanelWallet>(entity =>
@@ -927,9 +1361,9 @@ public partial class ApplicationDbContext(DbContextOptions<ApplicationDbContext>
                 .ToTable("panel_wallet")
                 .UseCollation("utf8mb4_general_ci");
 
-            entity.HasIndex(e => e.ProductId, "panel_wallet_product_id_52ca1e8e_fk_panel_product_id");
+            entity.HasIndex(e => e.StockId, "panel_wallet_stock_id_5ec28520_fk_panel_stock_id");
 
-            entity.HasIndex(e => new { e.AccountId, e.ProductId }, "unique appversion").IsUnique();
+            entity.HasIndex(e => new { e.AccountId, e.StockId }, "unique appversion").IsUnique();
 
             entity.Property(e => e.Id).HasColumnName("id");
             entity.Property(e => e.AccountId).HasColumnName("account_id");
@@ -939,7 +1373,7 @@ public partial class ApplicationDbContext(DbContextOptions<ApplicationDbContext>
             entity.Property(e => e.CreatedAt)
                 .HasMaxLength(6)
                 .HasColumnName("created_at");
-            entity.Property(e => e.ProductId).HasColumnName("product_id");
+            entity.Property(e => e.StockId).HasColumnName("stock_id");
             entity.Property(e => e.UpdatedAt)
                 .HasMaxLength(6)
                 .HasColumnName("updated_at");
@@ -949,31 +1383,31 @@ public partial class ApplicationDbContext(DbContextOptions<ApplicationDbContext>
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("panel_wallet_account_id_efe6f1c2_fk_panel_account_id");
 
-            entity.HasOne(d => d.Product).WithMany(p => p.PanelWallets)
-                .HasForeignKey(d => d.ProductId)
+            entity.HasOne(d => d.Stock).WithMany(p => p.PanelWallets)
+                .HasForeignKey(d => d.StockId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("panel_wallet_product_id_52ca1e8e_fk_panel_product_id");
+                .HasConstraintName("panel_wallet_stock_id_5ec28520_fk_panel_stock_id");
+        });
+
+        modelBuilder.Entity<TempLogin>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PRIMARY");
+
+            entity
+                .ToTable("temp_login")
+                .UseCollation("utf8mb4_general_ci");
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.Password)
+                .HasMaxLength(255)
+                .HasColumnName("password");
+            entity.Property(e => e.Username)
+                .HasMaxLength(255)
+                .HasColumnName("username");
         });
 
         OnModelCreatingPartial(modelBuilder);
     }
 
     partial void OnModelCreatingPartial(ModelBuilder modelBuilder);
-
-    public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default(CancellationToken))
-    {
-        var domainEvents = ChangeTracker.Entries<Entity>()
-            .Select(e => e.Entity)
-            .Where(e => e.GetDomainEvents().Any())
-            .SelectMany(e => e.GetDomainEvents());
-
-        var result = await base.SaveChangesAsync(cancellationToken);
-        
-        foreach (var domainEvent in domainEvents)
-        {
-            await _publisher.Publish(domainEvents, cancellationToken);
-        }
-
-        return result;
-    }
 }

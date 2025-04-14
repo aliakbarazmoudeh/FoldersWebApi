@@ -18,7 +18,12 @@ public class GetOrdersQueryHandler(IMapper mapper, IGenericRepository<PanelOrder
             pageNumber: request.PageNumber,
             pageSize: request.PageSize,
             orderBy: query => query.OrderByDescending(order => order.CreatedAt),
-            includes: query => query.Include(order => order.Account).ThenInclude(account =>account!.PanelProfile),
+            includes: query => query
+                .Include(order=>order.Stock)
+                .Include(order => order.Account)
+                .ThenInclude(account =>account!.PanelProfile)
+                .Include(order => order.Account)
+                .ThenInclude(account => account.PanelTelegramuser),
             cancellationToken: cancellationToken);
 
         List<GetOrdersDto> ordersDto = _mapper.Map<List<GetOrdersDto>>(orders);

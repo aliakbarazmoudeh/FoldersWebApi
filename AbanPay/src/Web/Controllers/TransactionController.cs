@@ -26,7 +26,7 @@ public class TransactionController(IMediator mediator) : ControllerBase
     public async Task<IActionResult> GetTransactionById([FromRoute] GetTransactionByIdQuery query,
         CancellationToken cancellationToken)
     {
-        Result<PanelTransaction?> result = await _mediator.Send(query, cancellationToken);
+        Result<GetTransactionByIdDto?> result = await _mediator.Send(query, cancellationToken);
 
         if (result.Succeeded is not true)
             return ResultMapper.ToActionResult(result, this);
@@ -35,7 +35,7 @@ public class TransactionController(IMediator mediator) : ControllerBase
     }
 
     [HttpGet("by-account")]
-    public async Task<IActionResult> GetTransactionsByAccountId(GetTransactionByAccountIdQuery query,
+    public async Task<IActionResult> GetTransactionsByAccountId([FromQuery] GetTransactionByAccountIdQuery query,
         CancellationToken cancellationToken)
     {
         return Ok(await _mediator.Send(query, cancellationToken));

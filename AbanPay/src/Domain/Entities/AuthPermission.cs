@@ -1,4 +1,7 @@
-﻿namespace AbanPay.Domain.Entities;
+﻿using System;
+using System.Collections.Generic;
+
+namespace AbanPay.Domain.Entities;
 
 public partial class AuthPermission
 {
@@ -15,4 +18,6 @@ public partial class AuthPermission
     public virtual ICollection<AuthUserUserPermission> AuthUserUserPermissions { get; set; } = new List<AuthUserUserPermission>();
 
     public virtual DjangoContentType ContentType { get; set; } = null!;
+
+    public virtual ICollection<PanelCustomuserUserPermission> PanelCustomuserUserPermissions { get; set; } = new List<PanelCustomuserUserPermission>();
 }

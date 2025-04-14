@@ -8,7 +8,7 @@ namespace AbanPay.Application.Common.DTOs.Order;
 public class GetOrdersDto : OrderBaseDto 
 {
     [JsonPropertyOrder(1)]
-    public ProductBaseDto? Product { get; set; }
+    public StockBaseDto? Stock { get; set; }
 
     [JsonPropertyOrder(2)]
     public AccountIncludeProfileDto? Account { get; set; }

@@ -12,6 +12,7 @@ public class GetOrdersByAccountIdQueryHandler(
     {
         PaginatedList<PanelOrder> orders = await _context.PanelOrders
             .Where(p => p.AccountId == request.AccountId)
+            .Include(p => p.Stock)
             .OrderByDescending(p => p.CreatedAt)
             .PaginatedListAsync(request.PageNumber,request.PageSize);
 
