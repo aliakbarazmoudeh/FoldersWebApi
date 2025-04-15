@@ -14,11 +14,11 @@ public class GetPaymentsQueryHandler(IApplicationDbContext context,IMapper mappe
         int paymentsTotalNumber = await _context.PanelPayments.CountAsync(cancellationToken);
 
         List<PanelPayment> payments = await context.PanelPayments
+            .OrderByDescending(p => p.CreatedAt)
             .Skip((request.PageNumber - 1) * request.PageSize)
             .Take(request.PageSize)
             .Include(x => x.Account!.PanelProfile)
             .Include(x => x.Account!.PanelTelegramuser)
-            .OrderByDescending(p => p.CreatedAt)
             .ToListAsync(cancellationToken);
         
         List<GetPaymentsQueryDto> paymentDto = _mapper.Map<List<GetPaymentsQueryDto>>(payments);

@@ -9,6 +9,7 @@ public class GetPaymentsByAccountIdQueryHandler(IApplicationDbContext context)
         CancellationToken cancellationToken)
     {
         return await _context.PanelPayments
+            .OrderByDescending(payment=>payment.CreatedAt)
             .Where(p => p.AccountId == request.AccountId)
             .PaginatedListAsync(request.PageNumber, request.PageSize);
     }

@@ -12,5 +12,5 @@ public class WalletBaseDto
 
     public required StockBaseDto Stock { get; set; }
     
-    public required AccountBaseDto Account { get; set; }
+    // public required AccountBaseDto Account { get; set; }
 }

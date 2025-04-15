@@ -19,76 +19,108 @@ public class OverviewController(IMediator mediator, IApplicationDbContext contex
     [HttpGet]
     public async Task<IActionResult> GetOverview()
     {
-        List<PanelWallet> walletsContext = await _context.PanelWallets
-            .Include(wallet => wallet.Stock)
-            .Include(wallet => wallet.Account)
-            .OrderBy(wallet => wallet.Account.Id)
+        List<PanelAccount> accountsWithWalletsContext = await _context.PanelAccounts
+            .Include(account => account.PanelWallets).ThenInclude(wallet => wallet.Stock)
             .ToListAsync();
 
-        List<WalletBaseDto> wallets = _mapper.Map<List<WalletBaseDto>>(walletsContext);
+        List<GetOverviewDto> accountWithWallets = _mapper.Map<List<GetOverviewDto>>(accountsWithWalletsContext);
         
-        var inventoriesWallets =
-            wallets.Where(wallet => wallet.Account.Code != 0 && wallet.Account.Code != null).ToList();
+        var inventoriesWithWallets =
+            accountWithWallets.Where(account=>account.Code != 0 && account.Code != null).ToList();
+
+        var usersWallets = accountWithWallets.Where(account => account.Code == null).ToList();
+
         
-        var usersWallets = wallets.Where(wallet => wallet.Account.Code == null).ToList();
+        List<GetOverviewDto> debitUsersWallets = usersWallets
+            .Select(account => new GetOverviewDto
+            {
+                Id = account.Id,
+                Code = account.Code,
+                Ban = account.Ban,
+                Rank = account.Rank,
+                CreatedAt = account.CreatedAt,
+                UpdatedAt = account.UpdatedAt,
+                Wallets = account.Wallets.Where(wallet => wallet.Balance < 0).ToList()
+            })
+            .Where(account => account.Wallets.Any()) // Only include accounts with debit wallets
+            .ToList();
         
-        var debitUserWallets = usersWallets.Where(wallet => wallet.Balance < 0).ToList();
-        
-        var creditUserWallets = usersWallets.Where(wallet => wallet.Balance > 0).ToList();
-        
+        List<GetOverviewDto> creditUsersWallets = usersWallets
+            .Select(account => new GetOverviewDto
+            {
+                Id = account.Id,
+                Code = account.Code,
+                Ban = account.Ban,
+                Rank = account.Rank,
+                CreatedAt = account.CreatedAt,
+                UpdatedAt = account.UpdatedAt,
+                Wallets = account.Wallets.Where(wallet => wallet.Balance > 0).ToList()
+            })
+            .Where(account => account.Wallets.Any()) // Only include accounts with credit wallets
+            .ToList();
+
         IDictionary<string, decimal> inventoriesWalletsOverall = new Dictionary<string, decimal>();
         IDictionary<string, decimal> debitWalletsOverall = new Dictionary<string, decimal>();
         IDictionary<string, decimal> creditWalletsOverall = new Dictionary<string, decimal>();
-        
+
         IDictionary<string, decimal> overall = new Dictionary<string, decimal>();
         
-        foreach (WalletBaseDto wallet in inventoriesWallets)
+        foreach (GetOverviewDto account in inventoriesWithWallets)
         {
-            if (!inventoriesWalletsOverall.ContainsKey(wallet.Stock.Iso))
-                inventoriesWalletsOverall.Add(wallet.Stock.Iso, wallet.Balance);
-            else
-                inventoriesWalletsOverall[wallet.Stock.Iso] += wallet.Balance;
-        
-            if (!overall.ContainsKey(wallet.Stock.Iso))
-                overall.Add(wallet.Stock.Iso, wallet.Balance);
-            else
-                overall[wallet.Stock.Iso] += wallet.Balance;
+            foreach (WalletBaseDto wallet in account.Wallets)
+            {
+                if (!inventoriesWalletsOverall.ContainsKey(wallet.Stock.Iso))
+                    inventoriesWalletsOverall.Add(wallet.Stock.Iso, wallet.Balance);
+                else
+                    inventoriesWalletsOverall[wallet.Stock.Iso] += wallet.Balance;
+            
+                if (!overall.ContainsKey(wallet.Stock.Iso))
+                    overall.Add(wallet.Stock.Iso, wallet.Balance);
+                else
+                    overall[wallet.Stock.Iso] += wallet.Balance;
+            }
         }
         
-        foreach (WalletBaseDto wallet in creditUserWallets)
+        foreach (GetOverviewDto account in creditUsersWallets)
         {
-            if (!creditWalletsOverall.ContainsKey(wallet.Stock.Iso))
-                creditWalletsOverall.Add(wallet.Stock.Iso, wallet.Balance);
-            else
-                creditWalletsOverall[wallet.Stock.Iso] += wallet.Balance;
+            foreach (WalletBaseDto wallet in account.Wallets)
+            {
+                if (!creditWalletsOverall.ContainsKey(wallet.Stock.Iso))
+                    creditWalletsOverall.Add(wallet.Stock.Iso, wallet.Balance);
+                else
+                    creditWalletsOverall[wallet.Stock.Iso] += wallet.Balance;
         
-            if (!overall.ContainsKey(wallet.Stock.Iso))
-                overall.Add(wallet.Stock.Iso, wallet.Balance);
-            else
-                overall[wallet.Stock.Iso] += wallet.Balance;
+                if (!overall.ContainsKey(wallet.Stock.Iso))
+                    overall.Add(wallet.Stock.Iso, wallet.Balance);
+                else
+                    overall[wallet.Stock.Iso] += wallet.Balance;
+            }
         }
         
-        foreach (WalletBaseDto wallet in debitUserWallets)
+        foreach (GetOverviewDto account in debitUsersWallets)
         {
-            if (!debitWalletsOverall.ContainsKey(wallet.Stock.Iso))
-                debitWalletsOverall.Add(wallet.Stock.Iso, wallet.Balance);
-            else
-                debitWalletsOverall[wallet.Stock.Iso] += wallet.Balance;
+            foreach (WalletBaseDto wallet in account.Wallets)
+            {
+                if (!debitWalletsOverall.ContainsKey(wallet.Stock.Iso))
+                    debitWalletsOverall.Add(wallet.Stock.Iso, wallet.Balance);
+                else
+                    debitWalletsOverall[wallet.Stock.Iso] += wallet.Balance;
         
-            if (!overall.ContainsKey(wallet.Stock.Iso))
-                overall.Add(wallet.Stock.Iso, wallet.Balance);
-            else
-                overall[wallet.Stock.Iso] -= wallet.Balance;
+                if (!overall.ContainsKey(wallet.Stock.Iso))
+                    overall.Add(wallet.Stock.Iso, wallet.Balance);
+                else
+                    overall[wallet.Stock.Iso] -= wallet.Balance;
+            }
         }
-        
-        
-        
-        
+
+
+
+
         return Ok(new
         {
-            inventories = inventoriesWallets,
-            debitUser = debitUserWallets,
-            creditUser = creditUserWallets,
+            inventories = inventoriesWithWallets,
+            debitUser = debitUsersWallets,
+            creditUser = creditUsersWallets,
             inventoriesWalletsOverall,
             debitWalletsOverall,
             creditWalletsOverall,
