@@ -17,7 +17,11 @@ public partial class PanelReservation
 
     public int? OrderId { get; set; }
 
+    public int SessionId { get; set; }
+
     public virtual PanelAccount Account { get; set; } = null!;
 
     public virtual PanelOrder? Order { get; set; }
+
+    public virtual PanelReservationsession Session { get; set; } = null!;
 }

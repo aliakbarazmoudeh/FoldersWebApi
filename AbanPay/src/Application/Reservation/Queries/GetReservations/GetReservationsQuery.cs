@@ -1,4 +1,4 @@
-using AbanPay.Application.Common.DTOs.Reservation;
+using AbanPay.Application.DTOs.Reservation;
 
 namespace AbanPay.Application.Reservation.Queries.GetReservations;
 

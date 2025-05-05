@@ -10,9 +10,4 @@ public partial class TempLogin
     public string Username { get; set; } = null!;
 
     public string Password { get; set; } = null!;
-
-    public bool CheckPassword(string requestPassword)
-    {
-        return Password == requestPassword;
-    }   
 }

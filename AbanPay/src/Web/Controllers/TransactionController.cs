@@ -1,5 +1,4 @@
-using AbanPay.Application.Common.DTOs;
-using AbanPay.Application.Common.DTOs.Transaction;
+using AbanPay.Application.DTOs.Transaction;
 using AbanPay.Application.Transaction.Queries.GetTransactionByAccountId;
 using AbanPay.Application.Transaction.Queries.GetTransactionById;
 using AbanPay.Application.Transaction.Queries.GetTransactions;

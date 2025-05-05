@@ -1,4 +1,4 @@
-using AbanPay.Application.Common.DTOs.Transaction;
+using AbanPay.Application.DTOs.Transaction;
 
 namespace AbanPay.Application.Transaction.Queries.GetTransactions;
 

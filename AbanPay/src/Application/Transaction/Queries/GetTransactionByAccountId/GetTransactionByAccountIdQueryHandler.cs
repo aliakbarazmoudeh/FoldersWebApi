@@ -1,5 +1,3 @@
-using AbanPay.Application.Common.DTOs.Transaction;
-
 namespace AbanPay.Application.Transaction.Queries.GetTransactionByAccountId;
 
 public class GetTransactionByAccountIdQueryHandler(IApplicationDbContext context, IMapper mapper)

@@ -3,16 +3,11 @@ using System.Collections.Generic;
 using AbanPay.Application.Common.Interfaces;
 using AbanPay.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
-using Pomelo.EntityFrameworkCore.MySql.Scaffolding.Internal;
 
 namespace AbanPay.Infrastructure.Data;
 
-public partial class ApplicationDbContext : DbContext , IApplicationDbContext
+public partial class ApplicationDbContext : DbContext, IApplicationDbContext
 {
-    public ApplicationDbContext()
-    {
-    }
-
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
         : base(options)
     {
@@ -49,6 +44,10 @@ public partial class ApplicationDbContext : DbContext , IApplicationDbContext
     public virtual DbSet<PanelCustomuserGroup> PanelCustomuserGroups { get; set; }
 
     public virtual DbSet<PanelCustomuserUserPermission> PanelCustomuserUserPermissions { get; set; }
+
+    public virtual DbSet<PanelDiscount> PanelDiscounts { get; set; }
+
+    public virtual DbSet<PanelDiscountaccount> PanelDiscountaccounts { get; set; }
 
     public virtual DbSet<PanelFeestructure> PanelFeestructures { get; set; }
 
@@ -105,8 +104,6 @@ public partial class ApplicationDbContext : DbContext , IApplicationDbContext
     public virtual DbSet<PanelWallet> PanelWallets { get; set; }
 
     public virtual DbSet<TempLogin> TempLogins { get; set; }
-
-    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder){}
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -582,6 +579,53 @@ public partial class ApplicationDbContext : DbContext , IApplicationDbContext
                 .HasConstraintName("panel_customuser_use_permission_id_c3f85e3b_fk_auth_perm");
         });
 
+        modelBuilder.Entity<PanelDiscount>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PRIMARY");
+
+            entity.ToTable("panel_discount");
+
+            entity.HasIndex(e => e.Code, "code").IsUnique();
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.Amount)
+                .HasPrecision(25, 6)
+                .HasColumnName("amount");
+            entity.Property(e => e.Base).HasColumnName("base");
+            entity.Property(e => e.Code)
+                .HasMaxLength(10)
+                .HasColumnName("code");
+        });
+
+        modelBuilder.Entity<PanelDiscountaccount>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PRIMARY");
+
+            entity.ToTable("panel_discountaccount");
+
+            entity.HasIndex(e => e.AccountId, "panel_discountaccount_account_id_486171cf_fk_panel_account_id");
+
+            entity.HasIndex(e => e.DiscountId, "panel_discountaccount_discount_id_deeecf5f_fk_panel_discount_id");
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.AccountId).HasColumnName("account_id");
+            entity.Property(e => e.DiscountId).HasColumnName("discount_id");
+            entity.Property(e => e.ExpiredAt)
+                .HasMaxLength(6)
+                .HasColumnName("expired_at");
+            entity.Property(e => e.IsActive).HasColumnName("is_active");
+
+            entity.HasOne(d => d.Account).WithMany(p => p.PanelDiscountaccounts)
+                .HasForeignKey(d => d.AccountId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("panel_discountaccount_account_id_486171cf_fk_panel_account_id");
+
+            entity.HasOne(d => d.Discount).WithMany(p => p.PanelDiscountaccounts)
+                .HasForeignKey(d => d.DiscountId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("panel_discountaccount_discount_id_deeecf5f_fk_panel_discount_id");
+        });
+
         modelBuilder.Entity<PanelFeestructure>(entity =>
         {
             entity.HasKey(e => e.Id).HasName("PRIMARY");
@@ -690,6 +734,8 @@ public partial class ApplicationDbContext : DbContext , IApplicationDbContext
 
             entity.HasIndex(e => e.AccountId, "panel_order_account_id_3d84fac8_fk_panel_account_id");
 
+            entity.HasIndex(e => e.DiscountId, "panel_order_discount_id_7de03826_fk_panel_discount_id");
+
             entity.HasIndex(e => e.StockId, "panel_order_stock_id_c323dd3e_fk_panel_stock_id");
 
             entity.HasIndex(e => e.StockSnappshotId, "stock_snappshot_id").IsUnique();
@@ -707,6 +753,7 @@ public partial class ApplicationDbContext : DbContext , IApplicationDbContext
             entity.Property(e => e.CreatedAt)
                 .HasMaxLength(6)
                 .HasColumnName("created_at");
+            entity.Property(e => e.DiscountId).HasColumnName("discount_id");
             entity.Property(e => e.Fee)
                 .HasPrecision(25, 6)
                 .HasColumnName("fee");
@@ -732,6 +779,10 @@ public partial class ApplicationDbContext : DbContext , IApplicationDbContext
                 .HasForeignKey(d => d.AccountId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("panel_order_account_id_3d84fac8_fk_panel_account_id");
+
+            entity.HasOne(d => d.Discount).WithMany(p => p.PanelOrders)
+                .HasForeignKey(d => d.DiscountId)
+                .HasConstraintName("panel_order_discount_id_7de03826_fk_panel_discount_id");
 
             entity.HasOne(d => d.Stock).WithMany(p => p.PanelOrders)
                 .HasForeignKey(d => d.StockId)
@@ -946,6 +997,8 @@ public partial class ApplicationDbContext : DbContext , IApplicationDbContext
 
             entity.HasIndex(e => e.AccountId, "panel_reservation_account_id_5a81ce0c_fk_panel_account_id");
 
+            entity.HasIndex(e => e.SessionId, "panel_reservation_session_id_c9fcdc8f_fk_panel_res");
+
             entity.Property(e => e.Id).HasColumnName("id");
             entity.Property(e => e.AccountId).HasColumnName("account_id");
             entity.Property(e => e.CreatedAt)
@@ -953,6 +1006,7 @@ public partial class ApplicationDbContext : DbContext , IApplicationDbContext
                 .HasColumnName("created_at");
             entity.Property(e => e.Date).HasColumnName("date");
             entity.Property(e => e.OrderId).HasColumnName("order_id");
+            entity.Property(e => e.SessionId).HasColumnName("session_id");
             entity.Property(e => e.Status).HasColumnName("status");
 
             entity.HasOne(d => d.Account).WithMany(p => p.PanelReservations)
@@ -963,6 +1017,11 @@ public partial class ApplicationDbContext : DbContext , IApplicationDbContext
             entity.HasOne(d => d.Order).WithOne(p => p.PanelReservation)
                 .HasForeignKey<PanelReservation>(d => d.OrderId)
                 .HasConstraintName("panel_reservation_order_id_ba1b824c_fk_panel_order_id");
+
+            entity.HasOne(d => d.Session).WithMany(p => p.PanelReservations)
+                .HasForeignKey(d => d.SessionId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("panel_reservation_session_id_c9fcdc8f_fk_panel_res");
         });
 
         modelBuilder.Entity<PanelReservationsession>(entity =>

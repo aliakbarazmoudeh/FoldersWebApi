@@ -1,3 +1,5 @@
+using AbanPay.Application.Profiles;
+
 namespace AbanPay.Application.Payment.Queries.GetPaymentsByAccountId;
 
 public class GetPaymentsByAccountIdQueryHandler(IApplicationDbContext context)

@@ -1,3 +1,4 @@
+using AbanPay.Application.Reservation.Commands.CreateReservation;
 using AbanPay.Application.Reservation.Queries.GetReservationById;
 using AbanPay.Application.Reservation.Queries.GetReservations;
 using AbanPay.Application.Reservation.Queries.GetReservationsByAccountId;
@@ -35,4 +36,17 @@ public class ReservationController(IMediator mediator) : ControllerBase
     {
         return Ok(await _mediator.Send(query, cancellationToken));
     }
+
+    [HttpPost]
+    public async Task<IActionResult> CreateReservation([FromBody] CreateReservationCommand command,
+        CancellationToken cancellationToken)
+    {
+        Result result = await _mediator.Send(command, cancellationToken);
+        if (result.Succeeded is false)
+            return ResultMapper.ToActionResult(result, this);   
+        
+        return Ok(new {msg = "reservation created successfully"});
+    }
+    
+    // [HttpGet("{}")]
 }

@@ -43,7 +43,11 @@ public partial class PanelOrder
 
     public int? StockSnappshotId { get; set; }
 
+    public int? DiscountId { get; set; }
+
     public virtual PanelAccount Account { get; set; } = null!;
+
+    public virtual PanelDiscount? Discount { get; set; }
 
     public virtual PanelAssignedorder? PanelAssignedorder { get; set; }
 

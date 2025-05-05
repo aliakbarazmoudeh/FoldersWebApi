@@ -1,15 +1,19 @@
-using AbanPay.Application.Common.DTOs.Order;
+using AbanPay.Application.DTOs.Base;
+using AbanPay.Application.DTOs.Order;
 using AbanPay.Application.Order.Queries.GetOrderById;
 using AbanPay.Application.Order.Queries.GetOrders;
 using AbanPay.Application.Order.Queries.GetOrdersByAccountId;
+using AutoMapper;
+using Microsoft.EntityFrameworkCore;
 
 namespace AbanPay.Web.Controllers;
 
 [ApiController]
 [Route("api/orders")]
-public class OrderController(IMediator mediator) : ControllerBase
+public class OrderController(IMediator mediator,IApplicationDbContext context) : ControllerBase
 {
     private readonly IMediator _mediator = mediator ?? throw new ArgumentNullException(nameof(mediator));
+    private readonly IApplicationDbContext _context = context ?? throw new ArgumentNullException(nameof(context));
 
     [HttpGet]
     public async Task<IActionResult> GetOrdersWithPagination(

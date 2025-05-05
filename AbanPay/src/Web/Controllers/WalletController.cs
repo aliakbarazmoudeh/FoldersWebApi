@@ -1,4 +1,3 @@
-using AbanPay.Application.Common.DTOs.Order;
 using AbanPay.Application.Wallet.Queries.GetWallets;
 using AbanPay.Application.Wallet.Queries.GetWalletsByAccountId;
 

@@ -1,5 +1,5 @@
 using System.Text.Json.Serialization;
-using AbanPay.Application.Common.DTOs.Base;
+using AbanPay.Application.DTOs.Base;
 
 namespace AbanPay.Application.Transaction.Queries.GetTransactionByAccountId;
 

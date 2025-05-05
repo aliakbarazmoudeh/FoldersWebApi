@@ -29,6 +29,8 @@ public partial class PanelAccount
 
     public virtual PanelCustomuser? PanelCustomuser { get; set; }
 
+    public virtual ICollection<PanelDiscountaccount> PanelDiscountaccounts { get; set; } = new List<PanelDiscountaccount>();
+
     public virtual PanelInventory? PanelInventory { get; set; }
 
     public virtual ICollection<PanelOfflist> PanelOfflists { get; set; } = new List<PanelOfflist>();

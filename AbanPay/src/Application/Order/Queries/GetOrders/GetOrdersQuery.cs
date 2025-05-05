@@ -1,4 +1,4 @@
-using AbanPay.Application.Common.DTOs.Order;
+using AbanPay.Application.DTOs.Order;
 
 namespace AbanPay.Application.Order.Queries.GetOrders;
 

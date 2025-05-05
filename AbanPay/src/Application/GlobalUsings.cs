@@ -6,6 +6,4 @@ global using MediatR;
 global using AbanPay.Application.Common.Interfaces;
 global using AbanPay.Application.Common.Models;
 global using AbanPay.Domain.Entities;
-global using AbanPay.Application.Common.Mappings;
 global using AbanPay.Application.Common.Enums;
-global using AbanPay.Application.Common.DTOs;

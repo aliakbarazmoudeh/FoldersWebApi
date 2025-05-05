@@ -1,6 +1,6 @@
 using AbanPay.Application.Account.Queries.GetAccountById;
 using AbanPay.Application.Account.Queries.GetAccounts;
-using AbanPay.Application.Common.DTOs.Account;
+using AbanPay.Application.DTOs.Account;
 
 namespace AbanPay.Web.Controllers;
 

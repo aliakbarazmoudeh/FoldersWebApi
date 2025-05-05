@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="WebServers">
+    <option name="servers">
+      <webServer id="82714dcf-80a5-4dfa-859c-1880e7ad5b25" name="AbanPay/Production" url="http://94.130.185.226">
+        <fileTransfer rootFolder="/home/websites/ipaypro/api/Production" accessType="SFTP" host="94.130.185.226" port="22" sshConfigId="22d3e993-5a85-4072-8017-02bea4695eb2" sshConfig="root@94.130.185.226:22 password">
+          <advancedOptions>
+            <advancedOptions dataProtectionLevel="Private" keepAliveTimeout="0" passiveMode="true" shareSSLContext="true" />
+          </advancedOptions>
+        </fileTransfer>
+      </webServer>
+      <webServer id="a8d5c2a9-8ade-4f6c-93aa-9d624b5767d8" name="AbanPay/Development" url="http://94.130.185.226">
+        <fileTransfer rootFolder="/home/developer/websites/ipaypro-net/development" accessType="SFTP" host="94.130.185.226" port="22" sshConfigId="22d3e993-5a85-4072-8017-02bea4695eb2" sshConfig="root@94.130.185.226:22 password">
+          <advancedOptions>
+            <advancedOptions dataProtectionLevel="Private" keepAliveTimeout="0" passiveMode="true" shareSSLContext="true" />
+          </advancedOptions>
+        </fileTransfer>
+      </webServer>
+    </option>
+  </component>
+</project>

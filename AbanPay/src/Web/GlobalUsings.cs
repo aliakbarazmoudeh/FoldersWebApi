@@ -6,4 +6,3 @@ global using Microsoft.AspNetCore.Mvc;
 global using AbanPay.Domain.Entities;
 global using AbanPay.Application.Common.Models;
 global using AbanPay.Web.Utilities;
-global using AbanPay.Application.Common.DTOs;

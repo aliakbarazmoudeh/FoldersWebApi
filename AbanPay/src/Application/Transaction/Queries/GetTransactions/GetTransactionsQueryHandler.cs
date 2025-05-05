@@ -1,4 +1,4 @@
-using AbanPay.Application.Common.DTOs.Transaction;
+using AbanPay.Application.DTOs.Transaction;
 
 namespace AbanPay.Application.Transaction.Queries.GetTransactions;
 
@@ -14,12 +14,12 @@ public class GetTransactionsQueryHandler(IApplicationDbContext context, IMapper 
         int transactionTotalNumber = await _context.PanelTransactions.CountAsync(cancellationToken);
 
         List<PanelTransaction> transactions = await _context.PanelTransactions
+            .OrderByDescending(p => p.CreatedAt)
             .Skip((request.PageNumber - 1) * request.PageSize)
             .Take(request.PageSize)
             .Include(x => x.Account!.PanelProfile)
             .Include(x => x.Stock)
             .Include(x => x.Account!.PanelTelegramuser)
-            .OrderByDescending(p => p.CreatedAt)
             .ToListAsync(cancellationToken);
 
         List<GetTransactionsQueryDto> mappedTransactions =

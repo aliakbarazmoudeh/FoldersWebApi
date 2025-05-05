@@ -1,3 +1,5 @@
+using AbanPay.Application.Profiles;
+
 namespace AbanPay.Application.Bank.Queries.GetBanks;
 
 public class GetBanksQueryHandler(IApplicationDbContext context)

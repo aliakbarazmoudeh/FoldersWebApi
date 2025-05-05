@@ -1,4 +1,4 @@
-using AbanPay.Application.Common.DTOs.Account;
+using AbanPay.Application.DTOs.Account;
 
 namespace AbanPay.Application.Account.Queries.GetAccountById;
 

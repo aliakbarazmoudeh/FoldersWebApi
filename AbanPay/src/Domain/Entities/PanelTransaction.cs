@@ -29,7 +29,7 @@ public partial class PanelTransaction
 
     public short GpMsgId { get; set; }
 
-    public bool? Flow { get; set; }
+    public bool Flow { get; set; }
 
     public int? StockSnappshotId { get; set; }
 

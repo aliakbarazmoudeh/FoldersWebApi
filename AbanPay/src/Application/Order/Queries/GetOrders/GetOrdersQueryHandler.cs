@@ -1,5 +1,5 @@
 using System.Linq.Expressions;
-using AbanPay.Application.Common.DTOs.Order;
+using AbanPay.Application.DTOs.Order;
 
 namespace AbanPay.Application.Order.Queries.GetOrders;
 
@@ -28,7 +28,11 @@ public class GetOrdersQueryHandler(IMapper mapper, IGenericRepository<PanelOrder
 
         List<GetOrdersDto> ordersDto = _mapper.Map<List<GetOrdersDto>>(orders);
 
-        return new PaginatedList<GetOrdersDto>(ordersDto, ordersTotalNumber, request.PageNumber,
-            request.PageSize);
+        return new PaginatedList<GetOrdersDto>(
+            items: ordersDto,
+            count: ordersTotalNumber,
+            pageNumber: request.PageNumber,
+            pageSize: request.PageSize
+            );
     }
 }

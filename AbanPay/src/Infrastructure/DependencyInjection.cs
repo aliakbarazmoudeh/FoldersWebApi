@@ -20,7 +20,7 @@ public static class DependencyInjection
 
         string connectionString = configuration.GetConnectionString(connectionStringKey)!;
 
-        Guard.Against.Null(connectionString, message: "Connection string 'IPayProDatabase' not found.");
+        Guard.Against.Null(connectionString, message: $"Connection string ${connectionStringKey} not found.");
 
 
         services.AddDbContext<ApplicationDbContext>((sp, options) =>
@@ -31,6 +31,11 @@ public static class DependencyInjection
 
         services.AddScoped<IApplicationDbContext>(provider => provider.GetRequiredService<ApplicationDbContext>());
         services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
+
+        services.AddScoped<IAccountsRepository>(provider => provider.GetRequiredService<AccountRepository>());
+        services.AddScoped<IReservationRepository>(provider => provider.GetRequiredService<ReservationRepository>());
+        services.AddScoped<IOrderRepository>(provider => provider.GetRequiredService<OrderRepository>());
+        services.AddScoped<IStockRepository>(provider => provider.GetRequiredService<StockRepository>());
         
         Assembly assembly = Assembly.GetExecutingAssembly();
         foreach (var type in assembly.GetTypes()
