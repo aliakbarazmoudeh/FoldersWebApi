@@ -16,7 +16,7 @@ public class AccountController(IMediator mediator) : ControllerBase
     {
         Result<AccountIncludeProfileDto> result = await _mediator.Send(query, cancellationToken);
 
-        if (result.Succeeded is not true)
+        if (result.Succeeded is not true) 
             return ResultMapper.ToActionResult(result, this);
 
         return Ok(result.Value);

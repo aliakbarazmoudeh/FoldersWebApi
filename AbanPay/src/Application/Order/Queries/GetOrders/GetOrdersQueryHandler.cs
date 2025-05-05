@@ -7,7 +7,9 @@ public class GetOrdersQueryHandler(IMapper mapper, IGenericRepository<PanelOrder
     : IRequestHandler<GetOrdersQuery, PaginatedList<GetOrdersDto>>
 {
     private readonly IMapper _mapper = mapper ?? throw new ArgumentNullException(nameof(mapper));
-    private readonly IGenericRepository<PanelOrder> _orderRepository = repository ?? throw new ArgumentNullException(nameof(repository));
+
+    private readonly IGenericRepository<PanelOrder> _orderRepository =
+        repository ?? throw new ArgumentNullException(nameof(repository));
 
     public async Task<PaginatedList<GetOrdersDto>> Handle(GetOrdersQuery request,
         CancellationToken cancellationToken)

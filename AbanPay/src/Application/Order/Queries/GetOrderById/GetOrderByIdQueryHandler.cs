@@ -3,7 +3,7 @@ using AbanPay.Application.Common.Enums;
 namespace AbanPay.Application.Order.Queries.GetOrderById;
 public class GetOrderByIdHandler(IApplicationDbContext context) : IRequestHandler<GetOrderByIdQuery, Result<PanelOrder>>
 {
-    private readonly IApplicationDbContext _context = context;
+    private readonly IApplicationDbContext _context = context ?? throw new ArgumentNullException(nameof(context));
 
     public async Task<Result<PanelOrder>> Handle(GetOrderByIdQuery request, CancellationToken cancellationToken)
     {

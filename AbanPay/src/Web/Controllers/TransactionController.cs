@@ -9,7 +9,7 @@ namespace AbanPay.Web.Controllers;
 [Route("api/transactions")]
 public class TransactionController(IMediator mediator) : ControllerBase
 {
-    private readonly IMediator _mediator = mediator;
+    private readonly IMediator _mediator = mediator ?? throw new ArgumentNullException(nameof(mediator));
 
     [HttpGet]
     public async Task<IActionResult> GetTransactionsWithPagination(
@@ -38,6 +38,31 @@ public class TransactionController(IMediator mediator) : ControllerBase
         CancellationToken cancellationToken)
     {
         return Ok(await _mediator.Send(query, cancellationToken));
+    }
+    
+    
+    [HttpPut("{TransactionId}")]
+    public async Task<IActionResult> GetTransactionById([FromRoute] UpdateTransactionByIdCommand query,
+        CancellationToken cancellationToken)
+    {
+        Result result = await _mediator.Send(query, cancellationToken);
+    
+        if (result.Succeeded is not true)
+            return ResultMapper.ToActionResult(result, this);
+    
+        return Ok(new {msg = "transaction updated successfully"});
+    }
+    
+    [HttpDelete("{TransactionId}")]
+    public async Task<IActionResult> GetTransactionById([FromRoute] DeleteTransactionByIdCommand query,
+        CancellationToken cancellationToken)
+    {
+        Result result = await _mediator.Send(query, cancellationToken);
+    
+        if (result.Succeeded is not true)
+            return ResultMapper.ToActionResult(result, this);
+    
+        return Ok(new {msg = "transaction deleted successfully"});
     }
 
 }

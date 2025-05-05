@@ -9,7 +9,7 @@ namespace AbanPay.Application.Common.Interfaces;
 public interface IApplicationDbContext : IDisposable 
 {
     // DbSet Properties
-    DbSet<AuthGroup> AuthGroups { get; set; }
+     DbSet<AuthGroup> AuthGroups { get; set; }
     DbSet<AuthGroupPermission> AuthGroupPermissions { get; set; }
     DbSet<AuthPermission> AuthPermissions { get; set; }
     DbSet<AuthUser> AuthUsers { get; set; }

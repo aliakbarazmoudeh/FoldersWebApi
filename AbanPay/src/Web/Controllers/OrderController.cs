@@ -47,4 +47,27 @@ public class OrderController(IMediator mediator,IApplicationDbContext context) :
 
         return Ok(result.Value);
     }
+
+    [HttpPut("{OrderId}")]
+    public async Task<IActionResult> UpdateOrderById([FromBody] UpdateOrderByIdCommand command,
+        CancellationToken cancellationToken)
+    {
+        Result result = await _mediator.Send(command, cancellationToken);
+        
+        if (result.Succeeded is not true)
+            return ResultMapper.ToActionResult(result, this);
+        
+        return Ok(new {msg = "order updated to new information's successfully"}) ;
+    }
+    [HttpDelete("{OrderId}")]
+    public async Task<IActionResult> DeleteOrderById([FromBody] DeleteOrderByIdCommand command,
+        CancellationToken cancellationToken)
+    {
+        Result result = await _mediator.Send(command, cancellationToken);
+        
+        if (result.Succeeded is not true)
+            return ResultMapper.ToActionResult(result, this);
+        
+        return Ok(new {msg = "order deleted successfully"});
+    }
 }

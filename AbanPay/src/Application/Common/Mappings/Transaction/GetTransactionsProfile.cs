@@ -1,0 +1,15 @@
+using AbanPay.Application.Common.DTOs.Account;
+using AbanPay.Application.Common.DTOs.Base;
+using AbanPay.Application.Common.DTOs.Transaction;
+
+namespace AbanPay.Application.Common.Mappings.Transaction;
+
+public class GetTransactionsProfile : Profile
+{
+    public GetTransactionsProfile()
+    {
+        CreateMap<PanelStock, StockBaseDto>();
+        CreateMap<PanelAccount, AccountBaseDto>();
+        CreateMap<PanelTransaction, GetTransactionsQueryDto>();
+    }
+}

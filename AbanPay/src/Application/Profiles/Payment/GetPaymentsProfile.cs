@@ -10,15 +10,10 @@ public class GetPaymentsProfile : Profile
     {
         CreateMap<PanelProfile, ProfileBaseDto>();
         CreateMap<PanelTelegramuser, TelegramUserBaseDto>();
-        CreateMap<PanelAccount, AccountIncludeProfileDto>();
+        CreateMap<PanelAccount, AccountBaseDto>();
 
-        CreateMap<PanelPayment, GetPaymentsQueryDto>()
-            .ForMember(dest => dest.FullName,
-                opt => opt.MapFrom(src =>
-                    src.Account!.PanelProfile != null
-                        ? src.Account.PanelProfile!.ProfileName
-                        : src.Account.PanelTelegramuser!.Fullname));
-        
+        CreateMap<PanelPayment, GetPaymentsQueryDto>();
+
     }
 
 }

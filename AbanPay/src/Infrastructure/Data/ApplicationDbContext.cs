@@ -274,9 +274,7 @@ public partial class ApplicationDbContext : DbContext, IApplicationDbContext
         {
             entity.HasKey(e => e.Id).HasName("PRIMARY");
 
-            entity
-                .ToTable("django_admin_log")
-                .UseCollation("utf8mb4_general_ci");
+            entity.ToTable("django_admin_log");
 
             entity.HasIndex(e => e.ContentTypeId, "django_admin_log_content_type_id_c4bce8eb_fk_django_co");
 
@@ -1446,6 +1444,23 @@ public partial class ApplicationDbContext : DbContext, IApplicationDbContext
                 .HasForeignKey(d => d.StockId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("panel_wallet_stock_id_5ec28520_fk_panel_stock_id");
+        });
+
+        modelBuilder.Entity<TempLogin>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PRIMARY");
+
+            entity
+                .ToTable("temp_login")
+                .UseCollation("utf8mb4_general_ci");
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.Password)
+                .HasMaxLength(255)
+                .HasColumnName("password");
+            entity.Property(e => e.Username)
+                .HasMaxLength(255)
+                .HasColumnName("username");
         });
 
         modelBuilder.Entity<TempLogin>(entity =>
