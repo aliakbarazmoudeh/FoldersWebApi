@@ -1,5 +1,3 @@
-using AbanPay.Application.Common.DTOs.Base;
-
 namespace AbanPay.Application.Common.Mappings.Transaction;
 
 public class UpdateTransactionProfile : Profile

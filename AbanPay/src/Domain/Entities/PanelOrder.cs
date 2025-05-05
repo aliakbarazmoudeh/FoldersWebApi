@@ -19,15 +19,15 @@ public partial class PanelOrder
 
     public bool ConvertToUsd { get; set; }
 
-    public string Item { get; set; } = null!;
+    public required string Item { get; set; } 
 
-    public bool Action { get; set; }
+    public Actions Action { get; set; }
 
     public string? Comment { get; set; }
 
     public short PvMsgId { get; set; }
 
-    public short Status { get; set; }
+    public OrderStatus Status { get; set; }
 
     public bool Lock { get; set; }
 

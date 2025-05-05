@@ -6,8 +6,6 @@ public class AccountBaseDto
     
     public string Name { get; set; } = "Unknown";
 
-    public string? Name { get; set; }
-    
     public short? Code { get; set; }
 
     public short Ban { get; set; }

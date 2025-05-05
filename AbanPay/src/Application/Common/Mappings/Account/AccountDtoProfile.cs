@@ -1,6 +1,3 @@
-using AbanPay.Application.Common.DTOs.Account;
-using AbanPay.Application.Common.DTOs.Base;
-
 namespace AbanPay.Application.Common.Mappings.Account;
 
 public class AccountDtoProfile : Profile

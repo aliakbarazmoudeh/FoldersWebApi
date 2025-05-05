@@ -41,12 +41,3 @@ app.UseStaticFiles();
 
 app.Run();
 
-
-// Todo:
-//  1 [X] Check For possibility of Reservation Creation. 
-//  2 [] Get Stock Information's and apply it on the Order model,
-//  3 [] Apply Discount if Exist
-//  4 [] Save All Changes Async.
-
-
-// Todo: item(order), type(transaction, cash), method(payment)

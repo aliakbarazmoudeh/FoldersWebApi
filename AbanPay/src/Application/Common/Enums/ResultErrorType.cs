@@ -9,8 +9,6 @@ public enum ResultErrorType
     InternalServer,
     DatabaseError,
     OperationCanceled,
-    GeneralError     // Catch-all for unspecified errors
-    ,
-    DatabaseError,
-    OperationCanceled
+    GeneralError     // Catch-all for unspecified errors,
+    
 }

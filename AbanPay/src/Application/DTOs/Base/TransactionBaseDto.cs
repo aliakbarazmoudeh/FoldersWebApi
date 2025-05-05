@@ -1,3 +1,5 @@
+using AbanPay.Domain.Enums;
+
 namespace AbanPay.Application.DTOs.Base;
 
 public class TransactionBaseDto
@@ -7,11 +9,37 @@ public class TransactionBaseDto
 
     public decimal Amount { get; set; }
 
-    public string Type { get; set; } = null!;
-
     public decimal WebFee { get; set; }
 
-    public short Status { get; set; }
+    private TransactionStatus _status { get; set; }
+
+    public required string Status
+    {
+        get => _status.ToString();
+        set => _status = value switch
+        {
+            "0" => TransactionStatus.Pending,
+            "1" => TransactionStatus.Failed,
+            "2" => TransactionStatus.Completed,
+            "3" => TransactionStatus.Cancel,
+            _ => default
+        };
+        
+    }
+    
+    private Flows _flow { get; set; }
+
+    public required string Flow
+    {
+        get => _flow.ToString();
+        set => _flow = value switch
+        {
+            "0" => Flows.Outbound,
+            "1" => Flows.Inbound,
+            _ => default
+        };
+        
+    }
 
     public string Comment { get; set; } = null!;
 

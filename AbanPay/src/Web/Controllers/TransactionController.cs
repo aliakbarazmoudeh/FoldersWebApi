@@ -1,4 +1,6 @@
 using AbanPay.Application.DTOs.Transaction;
+using AbanPay.Application.Transaction.Commands.DeleteTransactionById;
+using AbanPay.Application.Transaction.Commands.UpdateTransactionById;
 using AbanPay.Application.Transaction.Queries.GetTransactionByAccountId;
 using AbanPay.Application.Transaction.Queries.GetTransactionById;
 using AbanPay.Application.Transaction.Queries.GetTransactions;

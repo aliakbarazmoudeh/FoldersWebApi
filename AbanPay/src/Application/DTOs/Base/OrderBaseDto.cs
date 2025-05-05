@@ -1,3 +1,5 @@
+using AbanPay.Domain.Enums;
+
 namespace AbanPay.Application.DTOs.Base;
 
 public class OrderBaseDto
@@ -13,17 +15,59 @@ public class OrderBaseDto
 
     public decimal Fee { get; set; } 
 
-    public bool ConvertToUsd { get; set; } 
+    public bool ConvertToUsd { get; set; }
 
-    public string Item { get; set; } = null!;
+    private ItemType _item;
+    public string Item
+    {
+        get => _item.ToString();
+        set
+        {
+            _item = value switch
+            {
+                "S" => ItemType.Service,
+                "I" => ItemType.Item,
+                "P" => ItemType.Stock,
+                _ => default // Fallback for unmatched cases
+            };
+        }
+    }
 
-    public bool Action { get; set; } 
+
+    private Actions _actions { get; set; }
+
+    public required string Action
+    {
+        get => _actions.ToString();
+        set => _actions = value switch
+        {
+            "0" => Actions.Sell,
+            "1" => Actions.Buy,
+            _ => default
+        };
+    }  
     
     public string? Comment { get; set; } 
 
     public short PvMsgId { get; set; }
 
-    public string? Status { get; set; }
+    private OrderStatus _status { get;  set; }
+
+    public required string Status
+    {
+        get => _status.ToString();
+        set
+        {
+            _status = value switch
+            {
+                "0" => OrderStatus.Pending,
+                "1" => OrderStatus.Failed,
+                "2" => OrderStatus.Completed,
+                "3" => OrderStatus.Cancel,
+                _ => default
+            };
+        }
+    }
 
     public bool Lock { get; set; }
 
