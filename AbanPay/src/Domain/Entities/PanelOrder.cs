@@ -21,13 +21,13 @@ public partial class PanelOrder
 
     public required string Item { get; set; } 
 
-    public Actions Action { get; set; }
+    public bool Action { get; set; }
 
     public string? Comment { get; set; }
 
     public short PvMsgId { get; set; }
 
-    public OrderStatus Status { get; set; }
+    public short Status { get; set; }
 
     public bool Lock { get; set; }
 

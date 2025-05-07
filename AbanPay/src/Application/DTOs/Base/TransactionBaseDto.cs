@@ -5,7 +5,7 @@ namespace AbanPay.Application.DTOs.Base;
 public class TransactionBaseDto
 {
     public int Id { get; set; }
-    public string? FullName { get; set; }
+    public required string FullName { get; set; }
 
     public decimal Amount { get; set; }
 
@@ -34,8 +34,8 @@ public class TransactionBaseDto
         get => _flow.ToString();
         set => _flow = value switch
         {
-            "0" => Flows.Outbound,
-            "1" => Flows.Inbound,
+            "True" => Flows.Outbound,
+            "False" => Flows.Inbound,
             _ => default
         };
         

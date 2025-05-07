@@ -7,10 +7,15 @@ public class GetOrdersProfile : Profile
     public GetOrdersProfile()
     {
         CreateMap<PanelOrder, GetOrdersDto>()
+            
             .ForMember(dest => dest.FullName,
-                opt => opt.MapFrom(src =>
-                    src.Account!.PanelProfile != null
-                        ? src.Account.PanelProfile!.ProfileName
-                        : src.Account.PanelTelegramuser!.Fullname));
+                opt =>
+                    opt.MapFrom(src => src.Account.Name))
+            
+            .ForMember(dest => dest.Action, opt =>
+                opt.MapFrom(src => src.Action.ToString()))
+            
+            .ForMember(dest => dest.Status, opt =>
+                opt.MapFrom(src => src.Status.ToString()));
     }
 }

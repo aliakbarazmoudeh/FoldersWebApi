@@ -5,6 +5,8 @@ namespace AbanPay.Application.DTOs.Base;
 public class PaymentBaseDto
 {
     public int Id { get; set; }
+    
+    public required string FullName { get; set; }
 
     public long Amount { get; set; }
 

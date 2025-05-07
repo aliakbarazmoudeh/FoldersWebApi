@@ -17,9 +17,8 @@ public class GetTransactionsQueryHandler(IApplicationDbContext context, IMapper 
             .OrderByDescending(p => p.CreatedAt)
             .Skip((request.PageNumber - 1) * request.PageSize)
             .Take(request.PageSize)
-            .Include(x => x.Account!.PanelProfile)
+            .Include(x=>x.Account)
             .Include(x => x.Stock)
-            .Include(x => x.Account!.PanelTelegramuser)
             .ToListAsync(cancellationToken);
 
         List<GetTransactionsQueryDto> mappedTransactions =

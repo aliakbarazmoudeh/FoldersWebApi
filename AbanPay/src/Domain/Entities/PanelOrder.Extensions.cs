@@ -19,7 +19,7 @@ public partial class PanelOrder
     {
         return new PanelOrder
         {
-            Action = Actions.Buy,
+            Action = true,
             Item = "S",
             Status = (int)OrderStatus.Pending,
             Lock = true,

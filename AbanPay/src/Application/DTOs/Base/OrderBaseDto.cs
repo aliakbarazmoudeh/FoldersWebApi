@@ -5,7 +5,9 @@ namespace AbanPay.Application.DTOs.Base;
 public class OrderBaseDto
 {
     public int Id { get; set; }
-    public string? FullName { get; set; }
+    public required string FullName { get; set; }
+    
+    public decimal Amount { get; set; }
 
     public long Price { get; set; } 
 
@@ -41,11 +43,12 @@ public class OrderBaseDto
         get => _actions.ToString();
         set => _actions = value switch
         {
-            "0" => Actions.Sell,
-            "1" => Actions.Buy,
+            "False" => Actions.Sell,
+            "True" => Actions.Buy,
             _ => default
         };
     }  
+    // public 
     
     public string? Comment { get; set; } 
 
