@@ -9,7 +9,7 @@ public partial class PanelOffdate
 
     public DateOnly Date { get; set; }
 
-    public int SessionId { get; set; }
+    public int? SessionId { get; set; }
 
     public virtual PanelReservationsession Session { get; set; } = null!;
 }

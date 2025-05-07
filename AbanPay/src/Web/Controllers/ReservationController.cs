@@ -1,4 +1,6 @@
 using AbanPay.Application.Reservation.Commands.CreateReservation;
+using AbanPay.Application.Reservation.Queries.GetOffDates;
+using AbanPay.Application.Reservation.Queries.GetOffSessionsByDay;
 using AbanPay.Application.Reservation.Queries.GetReservationById;
 using AbanPay.Application.Reservation.Queries.GetReservations;
 using AbanPay.Application.Reservation.Queries.GetReservationsByAccountId;
@@ -10,6 +12,10 @@ namespace AbanPay.Web.Controllers;
 public class ReservationController(IMediator mediator) : ControllerBase
 {
     private readonly IMediator _mediator = mediator ?? throw new ArgumentNullException(nameof(mediator));
+
+
+    // Todo: Update GetReservationById (include Panel_Sessions, Panel_Orders, Panel_Account)
+
 
     [HttpGet]
     public async Task<IActionResult> GetReservationsWithPagination(
@@ -43,10 +49,18 @@ public class ReservationController(IMediator mediator) : ControllerBase
     {
         Result result = await _mediator.Send(command, cancellationToken);
         if (result.Succeeded is false)
-            return ResultMapper.ToActionResult(result, this);   
-        
-        return Ok(new {msg = "reservation created successfully"});
+            return ResultMapper.ToActionResult(result, this);
+
+        return Ok(new { msg = "reservation created successfully" });
     }
-    
-    // [HttpGet("{}")]
+
+    // Returns all off dates
+    [HttpGet("off-dates")]
+    public async Task<IActionResult> GetOffDates(GetOffDatesQuery request, CancellationToken cancellationToken) =>
+        Ok(await _mediator.Send(request, cancellationToken));
+
+    // Returns all type of sessions, available and unavailable
+    [HttpGet("sessions")]
+    public async Task<IActionResult> GetSessionsByDay([FromBody]GetSessionsByDayQuery request, CancellationToken cancellationToken) =>
+        Ok(await _mediator.Send(request, cancellationToken));
 }
