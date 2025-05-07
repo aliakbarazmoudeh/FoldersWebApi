@@ -12,6 +12,8 @@ public class GetReservationByIdQueryHandler(IApplicationDbContext context)
     {
         PanelReservation? reservation = await _context.PanelReservations
             .Include(p => p.Account)
+            .Include(reservation => reservation.Order)
+            .Include(reservation => reservation.Session)
             .FirstOrDefaultAsync(x => x.Id == request.ReservationId, cancellationToken);
 
         if (reservation is null)
